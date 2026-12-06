@@ -1,0 +1,245 @@
+# TALOS — research prototype
+
+**Status: research only. `clinical_release: false`. Not a medical device. Not for
+diagnosis, treatment selection, patient counselling or clinical use.**
+OnkoRAG is a reproducible research harness for oncology evidence and synthetic
+patient modelling. It combines:
+- measured and synthetic tumour-burden trajectories;
+- AlphaGenome variant/regulatory evidence;
+- Boltz structural evidence;
+- CellGemma cell-line perturbation evidence;
+- drug-candidate generation and property triage;
+- synthetic randomized trials and policy evaluation;
+- FHIR Bundles with oncology and non-oncology observations.
+The repository deliberately separates **measured**, **model-generated**,
+**simulated** and **unavailable** evidence. Missing data is never silently
+imputed.
+## Quick start
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m pytest -q tests
+```
+Current suite:
+```text
+74 passed
+```
+## What the current pipeline does
+### 1. Synthetic linked patient cohort
+A 1,000-person cohort with:
+- 1,000 synthetic RNA rows on a 19,720-gene axis;
+- 4,000 dated FTV visits;
+- patient-specific AlphaGenome-style \(A\), Boltz-style \(B\), and CellGemma
+  reference-projection \(M\);
+- synthetic regimen, exposure and outcomes;
+- 1,000 FHIR Bundles;
+- 10,000 non-oncology laboratory observations.
+All records carry:
+```text
+synthetic_person = true
+same_patient = false
+eligible_for_training = false
+clinical_release = false
+```
+Generate:
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -B -m onkorag.workflows.synthetic_patient_cohort --n 1000
+```
+Artifacts:
+- `experiments/synthetic-patient-cohort-1000/cohort.jsonl`
+- `experiments/synthetic-patient-cohort-1000/timeline.jsonl`
+- `experiments/synthetic-patient-cohort-1000/rna.npz`
+- `experiments/synthetic-patient-cohort-1000/fhir.ndjson`
+### 2. Synthetic patient model
+A ridge model predicting day-84 FTV from baseline, pathology, \(A\), \(B\), and
+\(M\).
+| Test | Result |
+|---|---:|
+| In-generator MAE | **0.0228** |
+| Train A → test B MAE | **0.0438** |
+| Train B → test A MAE | **0.0317** |
+| Mean-ratio baseline | 1.08–1.43 |
+Train and freeze:
+```powershell
+.\.venv\Scripts\python.exe -B scripts\train_synthetic_patient_model.py
+.\.venv\Scripts\python.exe -B scripts\build_model_registry.py
+.\.venv\Scripts\python.exe -B scripts\verify_model_registry.py
+```
+Model registry:
+- `experiments/synthetic-patient-model/registry.json`
+- `experiments/synthetic-patient-model/registry-verification.json`
+### 3. Synthetic randomized trial and policy harness
+Three arms: A, B, A+B. The policy harness selects an arm from patient features and
+evaluates counterfactual policy value on held-out patients.
+```powershell
+.\.venv\Scripts\python.exe -B -m onkorag.workflows.synthetic_rct
+.\.venv\Scripts\python.exe -B scripts\run_synthetic_rct_policy.py
+```
+Synthetic policy result:
+| Estimator | Day-84 FTV |
+|---|---:|
+| Best fixed arm | 17.277 |
+| Learned policy | **16.049** |
+| Oracle | 16.048 |
+| Permuted-treatment control | 17.596 |
+Toxicity remains `unevaluable`.
+Artifacts:
+- `experiments/synthetic-rct/`
+- `experiments/synthetic-rct/policy-evaluation.json`
+### 4. CellGemma matched assay
+Matched HS-578T plate-2 assay:
+| Sample | Role | Cells |
+|---|---|---:|
+| `smp_1685` | vehicle | 1,994 |
+| `smp_1686` | vehicle | 1,837 |
+| `smp_1623` | paclitaxel 0.5 µM | 2,317 |
+1,024-token matched generation:
+| Estimator | MAE |
+|---|---:|
+| Zero change | 0.008064 |
+| Mean shift | **0.007214** |
+| CellGemma | 0.007745 |
+The run has an exact prompt, decoder replay error \(2.98 \times 10^{-7}\), 512
+signed entries, and **no natural terminator**. It is exploratory and not
+promotable.
+Artifacts:
+- `experiments/composite-molecular-trajectories/e4b-hs578t-matched-1024-receipt.json`
+- `experiments/composite-molecular-trajectories/e4b-hs578t-matched-1024-evaluation.json`
+- `experiments/composite-molecular-trajectories/e4b-holdout-protocol.json`
+### 5. AlphaGenome, Boltz and candidate ranking
+The candidate workflow joins:
+- AlphaGenome donor score \(A\);
+- CellGemma baseline embedding norm;
+- fluorinated paclitaxel analogs;
+- structural-alert and property triage.
+```powershell
+.\.venv\Scripts\python.exe -B -m onkorag.workflows.molecular_candidate_workflow
+```
+Output: `experiments/molecular-candidate-workflow/rankings.json`
+Coverage:
+- 24 composite donors;
+- AlphaGenome available for 16/24;
+- CellGemma embeddings for 24/24;
+- 6 candidates per patient.
+The score is a **hypothesis priority**, not binding.
+### 6. Drug-candidate generation
+```powershell
+.\.venv\Scripts\python.exe -B scripts\prepare_docking_harness.py
+```
+Supports aromatic fluorination, methylation and hydroxylation via RDKit, plus:
+- canonical deduplication;
+- molecular properties;
+- PAINS/BRENK/NIH structural alerts;
+- in-silico toxicity triage.
+Artifact: `experiments/drug-candidates/candidates.json`
+Binding is **not measured**.
+### 7. Docking harness
+PDB 1JFF tubulin–paclitaxel structure, TA1 positive control, and candidate
+conformers are prepared. AutoDock Vina is used for the TA1 crystal-pose control.
+```powershell
+.\.venv\Scripts\python.exe -B scripts\run_docking_crystal_control.py
+```
+Artifacts:
+- `experiments/docking-harness/positive-control-crystal.json`
+- `experiments/docking-harness/vina-crystal.log`
+The positive-control affinity is **−7.753 kcal/mol**, but symmetry-corrected RMSD
+has not been computed. Candidate docking is not validated.
+### 8. FHIR observations
+Every synthetic FHIR Bundle includes ten LOINC-coded laboratory observations:
+hemoglobin, WBC, platelets, creatinine, ALT, AST, bilirubin, glucose, sodium and
+potassium.
+Each has a reference range, UCUM unit, synthetic tag, and:
+```text
+meta.source = urn:onkorag:source:non-oncology-lis
+```
+Module: `src/onkorag/workflows/non_oncology_observations.py`
+## Repository layout
+```text
+src/onkorag/
+  integrations/        pure gates and research adapters
+  workflows/           cohort, model, RCT, candidate and FHIR workflows
+  research/            legacy research modules (mostly archived)
+  imaging/             legacy imaging (MRI/VAE removed)
+scripts/               data acquisition, training, validation and cleanup
+tests/                 74 current pipeline tests
+experiments/           generated artifacts and receipts
+exports/deepseek/      reports and work orders
+archive/               reversible cleanup of retired modules and tests
+data/                  source data, caches and audit manifests
+```
+## Commands
+```powershell
+# all current tests
+.\.venv\Scripts\python.exe -B -m pytest -q tests
+# regenerate synthetic cohort
+.\.venv\Scripts\python.exe -B -m onkorag.workflows.synthetic_patient_cohort --n 1000
+# generator B
+.\.venv\Scripts\python.exe -B -m onkorag.workflows.synthetic_generator_b --n 1000
+# cross-generator validation
+.\.venv\Scripts\python.exe -B scripts\run_generator_disjoint_validation.py
+# counterfactual biochemistry test
+.\.venv\Scripts\python.exe -B scripts\run_biochemistry_identifiability.py
+# stress and negative controls
+.\.venv\Scripts\python.exe -B scripts\run_misspecification_stress.py
+.\.venv\Scripts\python.exe -B scripts\run_negative_controls.py
+# prediction intervals
+.\.venv\Scripts\python.exe -B scripts\run_prediction_intervals.py
+# agent gates
+.\.venv\Scripts\python.exe -B scripts\run_agent_gates.py
+# decision gate
+.\.venv\Scripts\python.exe -B scripts\run_decision_gate.py
+```
+## What works
+- reproducible synthetic cohort generation;
+- patient-disjoint model training and inference;
+- model registry and hash verification;
+- cross-generator transfer under a shared mechanism;
+- counterfactual response checks;
+- FHIR generation and link auditing;
+- structural-alert and property triage;
+- docking input preparation;
+- treatment-policy harness on a synthetic RCT.
+## What does not work yet
+- real-patient prediction;
+- external validation;
+- full CellGemma natural termination;
+- a patient-compatible CellGemma RNA assay;
+- measured binding for any candidate;
+- candidate synthesis;
+- cell, animal or human toxicity;
+- synergy;
+- treatment recommendation;
+- clinical release.
+## Key limitations
+- The synthetic model learns the generator. Near-perfect in-generator metrics are
+  not biological evidence.
+- Cross-generator transfer works only when the biochemical and kinetic laws are
+  shared.
+- AlphaGenome scores regulatory effects, not drug binding.
+- Boltz structures are not response labels.
+- CellGemma is cell-line evidence, not patient evidence.
+- Docking is a hypothesis; binding must be measured.
+- All FHIR observations and outcomes are synthetic.
+## Documentation
+Current reports:
+- [Source cleanup audit](exports/deepseek/harness/SRC-CLEANUP-AUDIT-2026-12-07.md)
+- [Synthetic patient cohort](exports/deepseek/harness/SYNTHETIC-PATIENT-COHORT-1000-2026-12-06.md)
+- [Synthetic patient model](exports/deepseek/harness/SYNTHETIC-PATIENT-MODEL-2026-12-06.md)
+- [Generator-disjoint validation](exports/deepseek/harness/GENERATOR-DISJOINT-VALIDATION-2026-12-06.md)
+- [Biochemistry identifiability](exports/deepseek/harness/BIOCHEMISTRY-IDENTIFIABILITY-2026-12-06.md)
+- [Harness hardening](exports/deepseek/harness/HARNESS-HARDENING-2026-12-06.md)
+- [Synthetic RCT and policy](exports/deepseek/harness/SYNTHETIC-RCT-POLICY-2026-12-06.md)
+- [AlphaGenome + CellGemma workflow](exports/deepseek/harness/ALPHAGENOME-CELLGEMMA-WORKFLOW-2026-12-06.md)
+- [Drug candidates and FHIR labs](exports/deepseek/harness/DRUG-CANDIDATES-AND-FHIR-LABS-2026-12-06.md)
+- [Docking harness](exports/deepseek/harness/DOCKING-HARNESS-2026-12-06.md)
+- [Limits and workflow](exports/deepseek/harness/LIMITS-ROOT-CAUSE-AND-WORKFLOW-2026-12-06.md)
+## Data policy
+- No fabricated molecular scores.
+- No random imputation of missing biology.
+- Missing values remain null or explicitly unavailable.
+- Every synthetic record is labelled.
+- Every archived module remains recoverable under `archive/`.
+## License and use
+Research prototype. No clinical warranty. Do not use for patient care.
