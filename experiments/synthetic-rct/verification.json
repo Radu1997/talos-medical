@@ -1,0 +1,10 @@
+{
+  "arms": {
+    "A": 402,
+    "A+B": 418,
+    "B": 380
+  },
+  "flags": true,
+  "potential_complete": true,
+  "records": 1200
+}

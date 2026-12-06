@@ -1,0 +1,16 @@
+{
+  "arms": {
+    "A": 402,
+    "A+B": 418,
+    "B": 380
+  },
+  "clinical_release": false,
+  "note": "Synthetic randomized trial for policy-harness tests only.",
+  "records": 1200,
+  "same_patient": false,
+  "schema": "synthetic-rct.v1",
+  "synthetic_person": true,
+  "tau_A": 0.18,
+  "tau_B": 0.12,
+  "tau_interaction": 0.06
+}
