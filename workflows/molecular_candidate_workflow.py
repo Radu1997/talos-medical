@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 RECOVERY = ROOT / "experiments/composite-molecular-trajectories/source-recovery"
 CANDIDATES = ROOT / "experiments/drug-candidates/candidates.json"
+DOCKING = ROOT / "experiments/docking-harness/candidate-docking.json"
+BRIDGE = ROOT / "experiments/molecular-candidate-workflow/cellgemma-bridge.json"
 OUT = ROOT / "experiments/molecular-candidate-workflow"
 
 
@@ -47,6 +49,8 @@ def main():
     scenarios = [json.loads(line) for line in (RECOVERY / "scenarios-enriched.jsonl").read_text().splitlines() if line]
     embeddings = {row["scenario_id"]: row for row in json.loads((RECOVERY / "cellgemma-baseline-embeddings.json").read_bytes())}
     candidates = json.loads(CANDIDATES.read_bytes())["candidates"]
+    docking = {row["candidate_id"]: row for row in json.loads(DOCKING.read_bytes())["candidates"]}
+    bridge = {row["candidate_id"]: row for row in json.loads(BRIDGE.read_bytes())["candidates"]}
     rankings = []
     for scenario in scenarios:
         embedding = embeddings.get(scenario["scenario_id"])
@@ -55,11 +59,18 @@ def main():
         scored = []
         for candidate in candidates:
             score, components = candidate_score(candidate, alpha, cellgemma)
+            dock = docking.get(candidate["candidate_id"], {})
+            cellgemma_candidate = bridge.get(candidate["candidate_id"], {})
             scored.append({"candidate_id": candidate["candidate_id"],
                            "operation": candidate["operation"],
                            "toxicity_risk": candidate["toxicity_risk"],
                            "priority": score,
                            "components": components,
+                           "docking_affinity_kcal_mol": dock.get("best_affinity_kcal_mol"),
+                           "cellgemma_candidate_status": cellgemma_candidate.get("cellgemma_status", "unavailable"),
+                           "cellgemma_candidate_similarity": cellgemma_candidate.get("cellgemma_similarity"),
+                           "integrated_priority": cellgemma_candidate.get("integrated_priority"),
+                           "abstain": cellgemma_candidate.get("abstain", True),
                            "binding_status": "not_measured"})
         scored.sort(key=lambda row: (-row["priority"], row["candidate_id"]))
         rankings.append({
@@ -76,6 +87,9 @@ def main():
                "patients": len(rankings), "candidates": len(candidates),
                "alpha_available": sum(row["alpha"]["available"] for row in rankings),
                "cellgemma_available": sum(row["cellgemma"]["available"] for row in rankings),
+               "cellgemma_candidate_available": sum(
+                   any(c["cellgemma_candidate_status"] == "available" for c in row["candidates"])
+                   for row in rankings),
                "rankings": rankings,
                "note": "Priority blends candidate property triage with AlphaGenome and CellGemma evidence; binding is not measured."}
     OUT.mkdir(parents=True, exist_ok=True)

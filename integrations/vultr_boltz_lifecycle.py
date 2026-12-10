@@ -67,7 +67,7 @@ class VultrAPI:
         response = self.session.request(method, API_ROOT + path, headers=self.headers,
                                         json=body, timeout=(10, 60), allow_redirects=False)
         if response.status_code not in expected:
-            raise RuntimeError(f"Vultr API {method} {path} failed with HTTP {response.status_code}")
+            raise RuntimeError(f"Vultr API {method} {path} failed with HTTP {response.status_code}: {response.text[:500]}")
         return response.json() if response.content else None
 
     def list_instances(self):
