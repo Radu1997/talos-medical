@@ -120,7 +120,29 @@ def _instance_spec(cfg, api):
         plan = plan or template.get("plan")
         if not image:
             image["os_id"] = template.get("os_id")
-    return _required_text(region, "region"), _required_text(plan, "plan"), image
+    region = _required_text(region, "region")
+    plan = _required_text(plan, "plan")
+    return _region_for_plan(api, plan, region), plan, image
+
+
+def _available_plans(api, region):
+    try:
+        data = api.request("GET", f"/regions/{region}/availability", expected=(200,))
+    except Exception:  # noqa: BLE001 - availability is advisory; do not block on it
+        return None
+    return set(data.get("available_plans") or [])
+
+
+def _region_for_plan(api, plan, preferred):
+    plans = _available_plans(api, preferred)
+    if plans is None or plan in plans:
+        return preferred
+    regions = [row["id"] for row in api.request("GET", "/regions?per_page=500", expected=(200,))["regions"]]
+    for region in regions:
+        plans = _available_plans(api, region)
+        if plans and plan in plans:
+            return region
+    raise RuntimeError(f"Vultr plan {plan} is not available in {preferred} or any region")
 
 
 def _fingerprint(key):
