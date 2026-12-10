@@ -187,10 +187,20 @@ def replay(snapshot, output, seed=7, device="cuda", *, specimen=None, reference_
         "prompt_text": prompt, "prompt_ids": inputs["input_ids"][0].tolist(),
         "prompt_sha256": prompt_sha256, "frozen_input_verified": bool(frozen),
         "condition": condition, "numpy": np.__version__, "clinical_release": False})
-    model = transformers.AutoModelForCausalLM.from_pretrained(
-        snapshot, local_files_only=True, use_safetensors=True, trust_remote_code=False,
-        torch_dtype=torch.bfloat16 if device == "cuda" else torch.float32,
-    ).to(device).eval()
+    if device == "cuda" and torch.cuda.device_count() > 1:
+        # A multi-GPU plan (e.g. 2x A16 16GB) must shard the model; a single
+        # device 0 leaves the second GPU unused and OOMs on 16GB.
+        model = transformers.AutoModelForCausalLM.from_pretrained(
+            snapshot, local_files_only=True, use_safetensors=True, trust_remote_code=False,
+            torch_dtype=torch.bfloat16, device_map="auto",
+        ).eval()
+        model_device = next(model.parameters()).device
+        inputs = {key: value.to(model_device) for key, value in inputs.items()}
+    else:
+        model = transformers.AutoModelForCausalLM.from_pretrained(
+            snapshot, local_files_only=True, use_safetensors=True, trust_remote_code=False,
+            torch_dtype=torch.bfloat16 if device == "cuda" else torch.float32,
+        ).to(device).eval()
     if reference_prompt is not None:
         if inputs["input_ids"][0].tolist() != locked_ids:
             raise ValueError("Adapter input differs from audited token IDs")
