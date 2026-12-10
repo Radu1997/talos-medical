@@ -187,19 +187,47 @@ def replay(snapshot, output, seed=7, device="cuda", *, specimen=None, reference_
         "prompt_text": prompt, "prompt_ids": inputs["input_ids"][0].tolist(),
         "prompt_sha256": prompt_sha256, "frozen_input_verified": bool(frozen),
         "condition": condition, "numpy": np.__version__, "clinical_release": False})
-    if device == "cuda" and torch.cuda.device_count() > 1:
-        # A multi-GPU plan (e.g. 2x A16 16GB) must shard the model; a single
-        # device 0 leaves the second GPU unused and OOMs on 16GB.
-        model = transformers.AutoModelForCausalLM.from_pretrained(
-            snapshot, local_files_only=True, use_safetensors=True, trust_remote_code=False,
-            torch_dtype=torch.bfloat16, device_map="auto",
-        ).eval()
-        model_device = next(model.parameters()).device
-        inputs = {key: value.to(model_device) for key, value in inputs.items()}
+    if device == "cuda":
+        total_memory = torch.cuda.get_device_properties(0).total_memory
+        if total_memory < 20 * 1024**3:
+            # A single 16GB GPU cannot hold E4B; quantize to 4-bit. If
+            # bitsandbytes is unavailable, offload the remainder to CPU RAM.
+            try:
+                quant = transformers.BitsAndBytesConfig(
+                    load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                    bnb_4bit_use_double_quant=True,
+                    bnb_4bit_compute_dtype=torch.bfloat16,
+                )
+                model = transformers.AutoModelForCausalLM.from_pretrained(
+                    snapshot, local_files_only=True, use_safetensors=True, trust_remote_code=False,
+                    quantization_config=quant, device_map="auto",
+                ).eval()
+            except Exception:
+                model = transformers.AutoModelForCausalLM.from_pretrained(
+                    snapshot, local_files_only=True, use_safetensors=True, trust_remote_code=False,
+                    torch_dtype=torch.bfloat16, device_map="auto",
+                    max_memory={0: "14GiB", "cpu": "48GiB"},
+                ).eval()
+            model_device = next(model.parameters()).device
+            inputs = {key: value.to(model_device) for key, value in inputs.items()}
+        elif torch.cuda.device_count() > 1:
+            # A multi-GPU plan (e.g. 2x A16 16GB) must shard the model; a single
+            # device 0 leaves the second GPU unused and OOMs on 16GB.
+            model = transformers.AutoModelForCausalLM.from_pretrained(
+                snapshot, local_files_only=True, use_safetensors=True, trust_remote_code=False,
+                torch_dtype=torch.bfloat16, device_map="auto",
+            ).eval()
+            model_device = next(model.parameters()).device
+            inputs = {key: value.to(model_device) for key, value in inputs.items()}
+        else:
+            model = transformers.AutoModelForCausalLM.from_pretrained(
+                snapshot, local_files_only=True, use_safetensors=True, trust_remote_code=False,
+                torch_dtype=torch.bfloat16,
+            ).to(device).eval()
     else:
         model = transformers.AutoModelForCausalLM.from_pretrained(
             snapshot, local_files_only=True, use_safetensors=True, trust_remote_code=False,
-            torch_dtype=torch.bfloat16 if device == "cuda" else torch.float32,
+            torch_dtype=torch.float32,
         ).to(device).eval()
     if reference_prompt is not None:
         if inputs["input_ids"][0].tolist() != locked_ids:
