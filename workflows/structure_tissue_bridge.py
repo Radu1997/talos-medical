@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from onkorag.workflows.patient_target_selection import rank_targets
+from onkorag.workflows.tissue_effect_bounds import bounds
 
 ROOT = Path(__file__).resolve().parents[3]
 COHORT = ROOT / "experiments/synthetic-patient-cohort-1000/cohort.jsonl"
@@ -40,6 +41,9 @@ def build(patient_id):
     baseline = float(record["baseline_ftv_cm3"])
     latest = float(record["visits"][-1]["ftv_cm3"])
     change = (latest - baseline) / baseline * 100 if baseline else None
+    days = record.get("visits", [{}])[-1].get("day")
+    growth = (record.get("kinetics") or {}).get("growth")
+    effect_bounds = bounds(baseline, latest, days, growth)
     blockers = []
     if structure is None:
         blockers.append("no folded structure for this target")
@@ -66,6 +70,7 @@ def build(patient_id):
         "tumor_volume": {"baseline_cm3": baseline, "latest_cm3": latest,
                          "observed_change_pct": change,
                          "source": "synthetic trajectory; not a structure-derived prediction"},
+        "effect_bounds": effect_bounds,
         "tissue_effect": {
             "status": "unmeasured",
             "direction": "unknown",
