@@ -17,11 +17,13 @@ ROOT = Path(__file__).resolve().parents[3]
 JOBS = ROOT / "experiments/talos-gpu-jobs"
 CONFIG = ROOT / "config" / "local.toml"
 SCRIPTS = {"fold": ROOT / "scripts/run_gpu_fold_job.py",
-           "cellgemma": ROOT / "scripts/run_gpu_cellgemma_job.py"}
+           "cellgemma": ROOT / "scripts/run_gpu_cellgemma_job.py",
+           "cellgemma_set": ROOT / "scripts/run_gpu_cellgemma_set_job.py"}
 TARGETS = {"MTOR", "ESR1", "ERBB2", "BRCA1", "PARP1", "TUBB", "TUBB1"}
 # Fallback owner tags used by the two workers when a per-job tag is not available.
 OWNER_TAGS = {"fold": {"onkorag-boltz-ephemeral"},
-              "cellgemma": {"onkorag-cellgemma-candidates"}}
+              "cellgemma": {"onkorag-cellgemma-candidates"},
+              "cellgemma_set": {"onkorag-cellgemma-candidates"}}
 
 
 def _path(job_id):
