@@ -15,6 +15,7 @@ import numpy as np
 from onkorag.workflows.patient_target_selection import rank_targets
 from onkorag.workflows.tissue_effect_bounds import bounds
 from onkorag.workflows.cbioportal_target_prior import context as target_prior
+from onkorag.workflows.spatial_reference import prior as spatial_prior
 
 ROOT = Path(__file__).resolve().parents[3]
 COHORT = ROOT / "experiments/synthetic-patient-cohort-1000/cohort.jsonl"
@@ -46,6 +47,7 @@ def build(patient_id):
     growth = (record.get("kinetics") or {}).get("growth")
     effect_bounds = bounds(baseline, latest, days, growth)
     bulk_prior = target_prior(top["gene"], top["expression_z"])
+    spatial = spatial_prior(top["gene"])
     blockers = []
     if structure is None:
         blockers.append("no folded structure for this target")
@@ -74,6 +76,7 @@ def build(patient_id):
                          "source": "synthetic trajectory; not a structure-derived prediction"},
         "effect_bounds": effect_bounds,
         "bulk_prior": bulk_prior,
+        "spatial_reference": spatial,
         "tissue_effect": {
             "status": "unmeasured",
             "direction": "unknown",
