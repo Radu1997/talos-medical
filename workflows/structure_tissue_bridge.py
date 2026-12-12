@@ -17,6 +17,7 @@ from onkorag.workflows.tissue_effect_bounds import bounds
 from onkorag.workflows.cbioportal_target_prior import context as target_prior
 from onkorag.workflows.spatial_reference import prior as spatial_prior
 from onkorag.workflows.patient_spatial_prior import build as patient_spatial_prior
+from onkorag.workflows.structure_tissue_coupling import build as coupling_prior
 
 ROOT = Path(__file__).resolve().parents[3]
 COHORT = ROOT / "experiments/synthetic-patient-cohort-1000/cohort.jsonl"
@@ -50,14 +51,15 @@ def build(patient_id):
     bulk_prior = target_prior(top["gene"], top["expression_z"])
     spatial = spatial_prior(top["gene"])
     patient_spatial = patient_spatial_prior(patient_id)
-    spatial_status = patient_spatial.get("status")
+    coupling = coupling_prior(patient_id)
+    spatial_status = coupling.get("status")
     blockers = []
     if structure is None:
         blockers.append("no folded structure for this target")
     if parent is None:
         blockers.append("no candidate parent drug for this target")
     blockers.extend(["binding is not measured", "target dependency is not measured",
-                     "no pharmacodynamic or spatial tissue data"])
+                     "no measured spatial transcriptomics or pharmacodynamic imaging"])
     return {
         "clinical_release": False,
         "status": "evidence_bridge",
@@ -81,6 +83,7 @@ def build(patient_id):
         "bulk_prior": bulk_prior,
         "spatial_reference": spatial,
         "patient_spatial_prior": patient_spatial,
+        "coupling": coupling,
         "tissue_effect": {
             "status": "unmeasured",
             "direction": "unknown",
