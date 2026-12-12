@@ -16,6 +16,7 @@ from onkorag.workflows.patient_target_selection import rank_targets
 from onkorag.workflows.tissue_effect_bounds import bounds
 from onkorag.workflows.cbioportal_target_prior import context as target_prior
 from onkorag.workflows.spatial_reference import prior as spatial_prior
+from onkorag.workflows.patient_spatial_prior import build as patient_spatial_prior
 
 ROOT = Path(__file__).resolve().parents[3]
 COHORT = ROOT / "experiments/synthetic-patient-cohort-1000/cohort.jsonl"
@@ -48,6 +49,8 @@ def build(patient_id):
     effect_bounds = bounds(baseline, latest, days, growth)
     bulk_prior = target_prior(top["gene"], top["expression_z"])
     spatial = spatial_prior(top["gene"])
+    patient_spatial = patient_spatial_prior(patient_id)
+    spatial_status = patient_spatial.get("status")
     blockers = []
     if structure is None:
         blockers.append("no folded structure for this target")
@@ -77,11 +80,17 @@ def build(patient_id):
         "effect_bounds": effect_bounds,
         "bulk_prior": bulk_prior,
         "spatial_reference": spatial,
+        "patient_spatial_prior": patient_spatial,
         "tissue_effect": {
             "status": "unmeasured",
             "direction": "unknown",
             "reason": "Structure and expression localise the hypothesis; they do not measure tissue effect.",
-            "spatial_mapping": "none; no spatial transcriptomics or pharmacodynamic imaging",
+            "spatial_mapping": ("model prior on template geometry (unvalidated); "
+                                "measured spatial transcriptomics unavailable; "
+                                "pharmacodynamic imaging unavailable"),
+            "spatial_prior_status": spatial_status,
+            "measured_spatial_transcriptomics": False,
+            "pharmacodynamic_imaging": False,
         },
         "chain": [
             {"step": "target", "value": top["gene"], "status": "hypothesis"},
