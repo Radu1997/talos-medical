@@ -1,0 +1,328 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<title>Structure-linked tissue scenario explorer</title><style>
+body{font-family:system-ui,sans-serif;background:#10151c;color:#e2e8f0;max-width:1500px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+h1,h2{color:#fde68a} .warning{border-left:4px solid #f59e0b;padding:1rem;background:#292414}
+table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border:1px solid #475569;padding:.45rem;text-align:left;vertical-align:top}
+a{color:#67e8f9} img{max-width:100%;height:auto;background:#10151c;margin:.5rem 0} code{overflow-wrap:anywhere}
+</style></head><body><h1>Structure-linked tissue scenario explorer</h1>
+<div class='warning'><strong>Reference structures + synthetic RNA + authored tissue assumptions.</strong>
+No measured patient transcriptome, protein, molecular activity, calibrated tissue prediction, or clinical release.</div>
+<h2>M0 — Cached structure audit</h2><p>3 ERBB2 candidates; 3 distinct coordinate sets.
+The index contains 31 entries in total. Selection uses index order, not biological ranking.</p>
+<table><thead><tr><th>Job / CIF</th><th>Residues</th><th>Sequence hash</th><th>Coordinate hash</th><th>Status</th><th>WT</th><th>Warnings</th></tr></thead>
+<tbody><tr><td><a href='structures/0bab4e98f16890d9d7e56494.cif'>0bab4e98f16890d9d7e56494</a></td><td>1255</td><td><code>2ff7f7cd287950e4…</code></td><td><code>db648488f434925a…</code></td><td>reference_view_eligible</td><td>unknown</td><td>index_length_disagrees_with_actual_cif_sequence; null_mutation_label_does_not_establish_wild_type</td></tr><tr><td><a href='structures/36d5340d6c4e2c12896d9bf7.cif'>36d5340d6c4e2c12896d9bf7</a></td><td>1255</td><td><code>c89a2c1ddbc5d043…</code></td><td><code>05a51fe0776f8427…</code></td><td>reference_view_eligible</td><td>unknown</td><td>index_length_disagrees_with_actual_cif_sequence; null_mutation_label_does_not_establish_wild_type</td></tr><tr><td><a href='structures/8aaacc2b03e5d8d7520d3e06.cif'>8aaacc2b03e5d8d7520d3e06</a></td><td>1255</td><td><code>b0f6e0fb0a4f09de…</code></td><td><code>b1d95f7218d97813…</code></td><td>reference_view_eligible</td><td>unknown</td><td>index_length_disagrees_with_actual_cif_sequence; null_mutation_label_does_not_establish_wild_type</td></tr></tbody></table><img src='structure-evidence.png' alt='Cached predicted structure confidence views'>
+<h2>Reference-transfer region link</h2><p>84 synthetic RNA spots linked to all eligible reference structures.
+Patient genotype verified: <strong>false</strong>. Protein presence: inferred_from_synthetic_rna.</p>
+<img src='mri-region.png' alt='Synthetic ERBB2 region on unchanged measured MRI'>
+<div class='warning'><strong>Unknown arrows:</strong> structure_to_molecular_function; molecular_function_to_cell_rate; cell_rate_to_validated_tissue_state.
+Functional calibration: blocked_no_qualified_assay.</div><h2>M1 — Authored tissue scenario</h2>
+<p>Scenario: <code>erbb2-authored-paired-sensitivity-v1</code>. Endpoint: tissue_viable_fraction;
+duration: 30 days; joint draws: 64.
+Activity, abundance, cell-context and model-form inputs are assumptions, not fold-derived effects.</p>
+<img src='tissue-baseline.png' alt='Baseline tissue scenario uncertainty'>
+<img src='tissue-perturbed.png' alt='Perturbed tissue scenario uncertainty'>
+<img src='tissue-comparison.png' alt='Paired baseline and perturbed scenarios'>
+<h2>Uncertainty and sensitivity</h2><ul>
+<li>90% pointwise <strong>scenario ranges</strong>, not calibrated or simultaneous whole-map coverage.</li>
+<li>Joint draw IDs and normalized weights are preserved; model-form alternatives are sensitivity choices.</li>
+<li>No observation-noise model, physical equilibrium ensemble, patient-specific prediction, or biological validation.</li>
+<li>Numerical convergence maximum absolute change: 3.92858e-12.</li>
+</ul><details><summary>Machine-readable uncertainty ledger</summary><pre>{
+  &quot;schema_version&quot;: &quot;talos.protein-tissue-uncertainty.v1&quot;,
+  &quot;joint_draw_ids&quot;: [
+    &quot;joint-000000&quot;,
+    &quot;joint-000001&quot;,
+    &quot;joint-000002&quot;,
+    &quot;joint-000003&quot;,
+    &quot;joint-000004&quot;,
+    &quot;joint-000005&quot;,
+    &quot;joint-000006&quot;,
+    &quot;joint-000007&quot;,
+    &quot;joint-000008&quot;,
+    &quot;joint-000009&quot;,
+    &quot;joint-000010&quot;,
+    &quot;joint-000011&quot;,
+    &quot;joint-000012&quot;,
+    &quot;joint-000013&quot;,
+    &quot;joint-000014&quot;,
+    &quot;joint-000015&quot;,
+    &quot;joint-000016&quot;,
+    &quot;joint-000017&quot;,
+    &quot;joint-000018&quot;,
+    &quot;joint-000019&quot;,
+    &quot;joint-000020&quot;,
+    &quot;joint-000021&quot;,
+    &quot;joint-000022&quot;,
+    &quot;joint-000023&quot;,
+    &quot;joint-000024&quot;,
+    &quot;joint-000025&quot;,
+    &quot;joint-000026&quot;,
+    &quot;joint-000027&quot;,
+    &quot;joint-000028&quot;,
+    &quot;joint-000029&quot;,
+    &quot;joint-000030&quot;,
+    &quot;joint-000031&quot;,
+    &quot;joint-000032&quot;,
+    &quot;joint-000033&quot;,
+    &quot;joint-000034&quot;,
+    &quot;joint-000035&quot;,
+    &quot;joint-000036&quot;,
+    &quot;joint-000037&quot;,
+    &quot;joint-000038&quot;,
+    &quot;joint-000039&quot;,
+    &quot;joint-000040&quot;,
+    &quot;joint-000041&quot;,
+    &quot;joint-000042&quot;,
+    &quot;joint-000043&quot;,
+    &quot;joint-000044&quot;,
+    &quot;joint-000045&quot;,
+    &quot;joint-000046&quot;,
+    &quot;joint-000047&quot;,
+    &quot;joint-000048&quot;,
+    &quot;joint-000049&quot;,
+    &quot;joint-000050&quot;,
+    &quot;joint-000051&quot;,
+    &quot;joint-000052&quot;,
+    &quot;joint-000053&quot;,
+    &quot;joint-000054&quot;,
+    &quot;joint-000055&quot;,
+    &quot;joint-000056&quot;,
+    &quot;joint-000057&quot;,
+    &quot;joint-000058&quot;,
+    &quot;joint-000059&quot;,
+    &quot;joint-000060&quot;,
+    &quot;joint-000061&quot;,
+    &quot;joint-000062&quot;,
+    &quot;joint-000063&quot;
+  ],
+  &quot;draw_weight&quot;: [
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625
+  ],
+  &quot;model_form_ids&quot;: [
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;multiplicative_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;,
+    &quot;saturating_v1&quot;
+  ],
+  &quot;weight_semantics&quot;: &quot;integration_weights_and_equal_model_form_sensitivity_not_biological_prevalence&quot;,
+  &quot;dependence&quot;: &quot;joint_draws_preserved_no_independent_voxel_noise_or_independent_resampling&quot;,
+  &quot;interval&quot;: {
+    &quot;level&quot;: 0.9,
+    &quot;kind&quot;: &quot;scenario_range&quot;,
+    &quot;target&quot;: &quot;tissue_viable_fraction&quot;,
+    &quot;pointwise_not_simultaneous&quot;: true
+  },
+  &quot;sources&quot;: [
+    {
+      &quot;name&quot;: &quot;activity&quot;,
+      &quot;status&quot;: &quot;authored_uniform_scenario&quot;,
+      &quot;structure_inferred&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;abundance&quot;,
+      &quot;status&quot;: &quot;authored_uniform_scenario&quot;,
+      &quot;rna_calibrated&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;cell_context&quot;,
+      &quot;status&quot;: &quot;authored_uniform_scenario&quot;
+    },
+    {
+      &quot;name&quot;: &quot;model_form&quot;,
+      &quot;status&quot;: &quot;equal_weight_sensitivity_alternatives&quot;
+    },
+    {
+      &quot;name&quot;: &quot;geometry&quot;,
+      &quot;status&quot;: &quot;deterministic_synthetic_support_not_measured_registration_uncertainty&quot;
+    },
+    {
+      &quot;name&quot;: &quot;observation_noise&quot;,
+      &quot;status&quot;: &quot;not_simulated&quot;
+    }
+  ],
+  &quot;monte_carlo&quot;: {
+    &quot;surrounding_tissue&quot;: {
+      &quot;stored_draws&quot;: 64,
+      &quot;effective_sample_size&quot;: 64.0,
+      &quot;weighted_mean_standard_error&quot;: 0.007227130389578015,
+      &quot;interpretation&quot;: &quot;numerical_integration_error_only_not_biological_interval_shrinking&quot;,
+      &quot;replicated_records_add_evidence&quot;: false
+    },
+    &quot;synthetic_tumour_region&quot;: {
+      &quot;stored_draws&quot;: 64,
+      &quot;effective_sample_size&quot;: 64.0,
+      &quot;weighted_mean_standard_error&quot;: 0.0009509783429830866,
+      &quot;interpretation&quot;: &quot;numerical_integration_error_only_not_biological_interval_shrinking&quot;,
+      &quot;replicated_records_add_evidence&quot;: false
+    }
+  },
+  &quot;numerical_convergence&quot;: {
+    &quot;maximum_absolute_change&quot;: 3.928579683787348e-12,
+    &quot;tolerance&quot;: 1e-05,
+    &quot;passed&quot;: true,
+    &quot;solver&quot;: &quot;fixed_step_RK4_invariant_rejection_no_clipping&quot;,
+    &quot;transport_clock_reused_as_growth_clock&quot;: false,
+    &quot;spatial_or_biological_convergence_established&quot;: false
+  },
+  &quot;observation_noise&quot;: &quot;not_simulated_no_conditional_variance_claim_for_example&quot;,
+  &quot;biological_interval_calibration&quot;: &quot;not_established&quot;,
+  &quot;clinical_release&quot;: false
+}</pre></details>
+<details><summary>Sensitivity ledger</summary><pre>{
+  &quot;schema_version&quot;: &quot;talos.protein-tissue-bridge.v1&quot;,
+  &quot;method&quot;: &quot;weighted_association_under_authored_joint_scenario&quot;,
+  &quot;baseline_final_viable_associations&quot;: {
+    &quot;surrounding_tissue&quot;: {
+      &quot;activity&quot;: 0.35968177507219384,
+      &quot;abundance&quot;: 0.3460330417596761,
+      &quot;cell_context&quot;: 0.11130435456713808
+    },
+    &quot;synthetic_tumour_region&quot;: {
+      &quot;activity&quot;: 0.35505624711671496,
+      &quot;abundance&quot;: 0.3439313190767329,
+      &quot;cell_context&quot;: 0.11079316970083647
+    }
+  },
+  &quot;model_form_final_viable_means&quot;: {
+    &quot;multiplicative_v1&quot;: {
+      &quot;surrounding_tissue&quot;: 0.23250887871274584,
+      &quot;synthetic_tumour_region&quot;: 0.08544693723999701
+    },
+    &quot;saturating_v1&quot;: {
+      &quot;surrounding_tissue&quot;: 0.13344029590820594,
+      &quot;synthetic_tumour_region&quot;: 0.07222049352628812
+    }
+  },
+  &quot;causal_sobol_claim&quot;: false,
+  &quot;independent_resampling_performed&quot;: false,
+  &quot;activity_abundance_nonidentifiability&quot;: &quot;matching_product_can_give_same_rate_and_tissue_output&quot;,
+  &quot;paired_common_random_numbers_add_biological_evidence&quot;: false,
+  &quot;clinical_release&quot;: false
+}</pre></details><h2>Artifacts</h2><ul><li><a href='structure-audit.json'>Structure audit</a></li>
+<li><a href='region-protein-links.json'>Region–protein links</a></li><li><a href='manifest.json'>Sealed manifest</a></li>
+<li><a href='scenario.json'>Scenario parameters</a></li><li><a href='tissue-summary.json'>Tissue summary</a></li>
+<li><a href='uncertainty-ledger.json'>Uncertainty ledger</a></li><li><a href='sensitivity.json'>Sensitivity</a></li></ul>
+<p>No GPU, training, folding, provider call, source-data modification, or clinical validation was performed.</p></body></html>

@@ -1,0 +1,71 @@
+{
+  "schema_version": "talos.protein-tissue-scenario.v1",
+  "scenario_id": "erbb2-authored-paired-sensitivity-v1",
+  "mode": "assumed_scenario",
+  "case_id": "ISPY1_1002",
+  "gene": "ERBB2",
+  "endpoint": "tissue_viable_fraction",
+  "status": "authored_assumptions_not_calibrated",
+  "seed": 20261213,
+  "draws": 64,
+  "duration": 30,
+  "duration_unit": "days",
+  "dt": 0.25,
+  "dt_unit": "days",
+  "output_times_days": [0, 7.5, 15, 22.5, 30],
+  "interval_level": 0.9,
+  "initial_state": {
+    "origin": "synthetic_ST_fields_not_measured_tissue_composition",
+    "viable": "0.15 + 0.55 * tumour_fraction * (1 - necrotic_fraction)",
+    "necrotic": "0.02 + 0.30 * necrotic_fraction",
+    "remaining": "1 - viable - necrotic",
+    "fixed_domain_not_physical_tumor_growth": true
+  },
+  "molecular_draws": {
+    "activity": {"distribution": "uniform", "lower": 0.75, "upper": 1.25, "units": "relative_assumed_activity"},
+    "abundance": {"distribution": "uniform", "lower": 0.8, "upper": 1.2, "units": "relative_assumed_abundance"},
+    "cell_context": {"distribution": "uniform", "lower": 0.9, "upper": 1.1, "units": "relative_assumed_context"},
+    "dependence": "independent_authored_scalar_draws_shared_across_spots_within_each_joint_draw",
+    "spatial_noise_added_per_voxel": false,
+    "structure_confidence_used": false,
+    "fold_seed_used": false
+  },
+  "model_forms": [
+    {"id": "multiplicative_v1", "weight": 0.5},
+    {"id": "saturating_v1", "weight": 0.5}
+  ],
+  "model_form_weight_semantics": "equal_sensitivity_convention_not_biological_probability",
+  "rate_parameters": {
+    "base_proliferation_per_day": 0.08,
+    "death_per_day": 0.02,
+    "clearance_per_day": 0.01,
+    "oxygen_proliferation_floor": 0.25,
+    "oxygen_death_multiplier": 0.5,
+    "saturation_scale": 1.0,
+    "units": "day^-1_except_dimensionless_modifiers",
+    "source": "authored_numerical_scenario_not_assay_calibrated"
+  },
+  "perturbation": {
+    "activity_multiplier": 1.25,
+    "abundance_multiplier": 1.0,
+    "context_multiplier": 1.0,
+    "source": "explicit_named_assumption_not_structure_inference",
+    "scope": "positive_synthetic_ERBB2_tumour_spots_only",
+    "paired_common_random_numbers": true
+  },
+  "physical_support": {
+    "spot_spacing_mm": [4, 4, 4],
+    "spot_weight_mm3": 64,
+    "regions": ["surrounding_tissue", "synthetic_tumour_region"],
+    "effective_resolution": "coarse_spots_no_cells_or_micron_scale_niches_resolved"
+  },
+  "numerical_convergence": {
+    "refinement_factor": 2,
+    "maximum_absolute_tolerance": 0.00001,
+    "method": "fixed_step_RK4_with_invariant_rejection_no_clipping"
+  },
+  "observation_noise": "not_simulated",
+  "biological_validation_status": "not_run",
+  "eligible_for_training": false,
+  "clinical_release": false
+}

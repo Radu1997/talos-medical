@@ -1,0 +1,36 @@
+{
+  "schema_version": "talos.q0q1.validation-summary.v1",
+  "source_receipt": {
+    "path": "experiments/protein-tissue-assays/zabransky-2015-erbb2-q0q1/validation-receipt.json",
+    "bytes": 828822,
+    "sha256": "efd619bfc8e652f3daf1ad2ce2bc90567d53e60bea805082b818991694c00dc3",
+    "included_in_outer_repository": false,
+    "exclusion_reason": "The full receipt embeds retrieved article text; only this non-content summary is versioned."
+  },
+  "source_receipt_completed_at": "2026-12-14T00:48:53.417413+00:00",
+  "status": "passed",
+  "qualification": "unqualified",
+  "scientific_qualification_not_changed_by_integrity_pass": true,
+  "totals": {
+    "checks": 93,
+    "passed": 93,
+    "failed": 0,
+    "groups": 8,
+    "groups_passed": 8,
+    "groups_failed": 0
+  },
+  "observed_metrics": {
+    "source_files_declared": 12,
+    "source_files_verified": 12,
+    "source_bytes_verified": 7235038,
+    "context_records": 27,
+    "m0_artifacts_verified": 16,
+    "st_artifacts_verified": 3,
+    "historical_m0m1_tests_rerun": false,
+    "protected_input_files_unchanged": 67
+  },
+  "embedded_source_text_included": false,
+  "q2_started": false,
+  "q3_started": false,
+  "clinical_release": false
+}

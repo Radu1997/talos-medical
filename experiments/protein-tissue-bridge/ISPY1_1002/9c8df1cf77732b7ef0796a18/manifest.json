@@ -1,0 +1,576 @@
+{
+  "artifact_id": "protein-tissue-ispy1_1002-9c8df1cf77732b7ef0796a18",
+  "artifact_sha256": "452605909f7e1b2f9dd15ab5deda72d48bb43fab8f04f6b5e74eb4b7757faf38",
+  "artifacts": {
+    "mri-region.png": {
+      "bytes": 309282,
+      "sha256": "11700d8a131d02f8a1d053418d7ff5ae7d3badc1d501719cac25e2414f848faa"
+    },
+    "region-protein-links.json": {
+      "bytes": 27406,
+      "sha256": "49e3bcc522bb5c6b8bdf2c6f0d200b5c0fb0d73d1025eee2f7c3da4924dcb534"
+    },
+    "report.html": {
+      "bytes": 13772,
+      "sha256": "b0d39792b192b728adf88287b6cbc280acb1cc2b326628b36c940f7e8f5cb471"
+    },
+    "scenario.json": {
+      "bytes": 2767,
+      "sha256": "d3ab61a1613fca3c42fab1de5d64331d99036b191a01a38629fd1e2a11929976"
+    },
+    "sensitivity.json": {
+      "bytes": 1063,
+      "sha256": "e70206354b769fd381bc66e047e14e9e37ad11974dda5b9a3b2fa06d065c945a"
+    },
+    "structure-audit.json": {
+      "bytes": 34550,
+      "sha256": "70f0dc4b220c8580b1ed3958cc6df8e66bd674454a11c2a8ef7f752cd4bf177b"
+    },
+    "structure-evidence.png": {
+      "bytes": 328163,
+      "sha256": "16c55bd4e91ffcf81da26f523f9b087905385b11df71c700bcad9a24aed7796f"
+    },
+    "structures/0bab4e98f16890d9d7e56494.cif": {
+      "bytes": 865824,
+      "sha256": "d18ced421b0cac0722e65c144a619641c4123b3922aefd8ec11bab47d364010a"
+    },
+    "structures/36d5340d6c4e2c12896d9bf7.cif": {
+      "bytes": 865661,
+      "sha256": "e2e682b5fb5dd6712886629952bbe16bacac1de40f29636ab69fd460de7b138d"
+    },
+    "structures/8aaacc2b03e5d8d7520d3e06.cif": {
+      "bytes": 865617,
+      "sha256": "0f2ca6357759c635b2fa80f73be6f80e1df9bb7377b62864298e4d11dca5a3c8"
+    },
+    "tissue-baseline.png": {
+      "bytes": 308435,
+      "sha256": "8f49c15b5c06f0944dfac0afd5e6ab308178e87103f9afc7125c179056e10913"
+    },
+    "tissue-comparison.png": {
+      "bytes": 283465,
+      "sha256": "233bad756ddbee4c7330642cd04f1452d45e8a626f66f52efd73c8be456ba110"
+    },
+    "tissue-ensemble.npz": {
+      "bytes": 12867622,
+      "sha256": "ed9fa1d17e0b5d4cb861ba4bcca396910715c54b4126cb72437bec80cd6d329f"
+    },
+    "tissue-perturbed.png": {
+      "bytes": 308997,
+      "sha256": "773f0e709ad7bdd0e7773d6a32af1bf3e04945d7be3f46c4588cb19267078ef5"
+    },
+    "tissue-summary.json": {
+      "bytes": 16009,
+      "sha256": "e33a0bd037e7285cd3550868b1da44cccfde71f0378904d24bee894ee690458d"
+    },
+    "uncertainty-ledger.json": {
+      "bytes": 5876,
+      "sha256": "8888219fc393eb6807793cd209bd469975807f0f40f823bab7cbf5cea3a801e0"
+    }
+  },
+  "biological_validation_status": "not_run",
+  "case_id": "ISPY1_1002",
+  "clinical_release": false,
+  "config_hash": "9c8df1cf77732b7ef0796a18",
+  "config_identity": {
+    "implementation_hashes": {
+      "integrations/protein_function_evidence.py": "8d08afaeee492f57e7e5b8c613f0c7cbcff1cae7ccdf19d5318f7e787f8e79f4",
+      "model/protein_tissue_bridge.py": "7771cb0dbb31b0888852d88691aef2c06bcd3fc7906fd491e92cfe18bca07074",
+      "model/protein_tissue_uncertainty.py": "72c2b707483cc749f3a68d0d40812e7f41888b8ac911489cbadbfd9d054dac77",
+      "rendering/protein_tissue_view.py": "4e3d190f12f0b039ca5f4a6becc51966d2ab814ff885c9b11a61a88994579333",
+      "workflows/protein_tissue_bridge.py": "f2e52375a150ae842d3c7f4a8323ce72eb878c272e3dc584f39cfcc8b2e186b2"
+    },
+    "scenario": {
+      "biological_validation_status": "not_run",
+      "case_id": "ISPY1_1002",
+      "clinical_release": false,
+      "draws": 64,
+      "dt": 0.25,
+      "dt_unit": "days",
+      "duration": 30,
+      "duration_unit": "days",
+      "eligible_for_training": false,
+      "endpoint": "tissue_viable_fraction",
+      "gene": "ERBB2",
+      "initial_state": {
+        "fixed_domain_not_physical_tumor_growth": true,
+        "necrotic": "0.02 + 0.30 * necrotic_fraction",
+        "origin": "synthetic_ST_fields_not_measured_tissue_composition",
+        "remaining": "1 - viable - necrotic",
+        "viable": "0.15 + 0.55 * tumour_fraction * (1 - necrotic_fraction)"
+      },
+      "interval_level": 0.9,
+      "mode": "assumed_scenario",
+      "model_form_weight_semantics": "equal_sensitivity_convention_not_biological_probability",
+      "model_forms": [
+        {
+          "id": "multiplicative_v1",
+          "weight": 0.5
+        },
+        {
+          "id": "saturating_v1",
+          "weight": 0.5
+        }
+      ],
+      "molecular_draws": {
+        "abundance": {
+          "distribution": "uniform",
+          "lower": 0.8,
+          "units": "relative_assumed_abundance",
+          "upper": 1.2
+        },
+        "activity": {
+          "distribution": "uniform",
+          "lower": 0.75,
+          "units": "relative_assumed_activity",
+          "upper": 1.25
+        },
+        "cell_context": {
+          "distribution": "uniform",
+          "lower": 0.9,
+          "units": "relative_assumed_context",
+          "upper": 1.1
+        },
+        "dependence": "independent_authored_scalar_draws_shared_across_spots_within_each_joint_draw",
+        "fold_seed_used": false,
+        "spatial_noise_added_per_voxel": false,
+        "structure_confidence_used": false
+      },
+      "numerical_convergence": {
+        "maximum_absolute_tolerance": 1e-05,
+        "method": "fixed_step_RK4_with_invariant_rejection_no_clipping",
+        "refinement_factor": 2
+      },
+      "observation_noise": "not_simulated",
+      "output_times_days": [
+        0,
+        7.5,
+        15,
+        22.5,
+        30
+      ],
+      "perturbation": {
+        "abundance_multiplier": 1.0,
+        "activity_multiplier": 1.25,
+        "context_multiplier": 1.0,
+        "paired_common_random_numbers": true,
+        "scope": "positive_synthetic_ERBB2_tumour_spots_only",
+        "source": "explicit_named_assumption_not_structure_inference"
+      },
+      "physical_support": {
+        "effective_resolution": "coarse_spots_no_cells_or_micron_scale_niches_resolved",
+        "regions": [
+          "surrounding_tissue",
+          "synthetic_tumour_region"
+        ],
+        "spot_spacing_mm": [
+          4,
+          4,
+          4
+        ],
+        "spot_weight_mm3": 64
+      },
+      "rate_parameters": {
+        "base_proliferation_per_day": 0.08,
+        "clearance_per_day": 0.01,
+        "death_per_day": 0.02,
+        "oxygen_death_multiplier": 0.5,
+        "oxygen_proliferation_floor": 0.25,
+        "saturation_scale": 1.0,
+        "source": "authored_numerical_scenario_not_assay_calibrated",
+        "units": "day^-1_except_dimensionless_modifiers"
+      },
+      "scenario_id": "erbb2-authored-paired-sensitivity-v1",
+      "schema_version": "talos.protein-tissue-scenario.v1",
+      "seed": 20261213,
+      "status": "authored_assumptions_not_calibrated"
+    },
+    "schema_version": "talos.protein-tissue-bridge.v1",
+    "st_artifact_sha256": "dd167d0cf780630ddb812de7304b20105c669a19592252a77d481331c7f333b8",
+    "structure_audit_sha256": "3246659e22cc7c0b8bb5391e9d96c5ca23221710b94bd0037b51b707a2052eb3"
+  },
+  "created_at": "2026-12-13T00:00:00Z",
+  "dependency_hashes": {
+    "code_0": "8d08afaeee492f57e7e5b8c613f0c7cbcff1cae7ccdf19d5318f7e787f8e79f4",
+    "code_1": "7771cb0dbb31b0888852d88691aef2c06bcd3fc7906fd491e92cfe18bca07074",
+    "code_2": "72c2b707483cc749f3a68d0d40812e7f41888b8ac911489cbadbfd9d054dac77",
+    "code_3": "4e3d190f12f0b039ca5f4a6becc51966d2ab814ff885c9b11a61a88994579333",
+    "code_4": "f2e52375a150ae842d3c7f4a8323ce72eb878c272e3dc584f39cfcc8b2e186b2",
+    "mask": "752f3da7f63475c192902f2feb848a569378b49de2287ee2da323f3cfd209a71",
+    "mri": "f841957a576f271ffa78043acfe42ec6a4d2d404f9d2fd8ee73719e717d8aff4",
+    "scenario": "d3ab61a1613fca3c42fab1de5d64331d99036b191a01a38629fd1e2a11929976",
+    "st_artifact": "dd167d0cf780630ddb812de7304b20105c669a19592252a77d481331c7f333b8",
+    "structure_index": "cdf48db8acc3d4a67a08b31ac19f6d9bb4340b0f0fe1acabf2aed8e6f3b03cb6"
+  },
+  "dependency_receipt_sha256": "ab9ada84321864966fa981a9f9e4f556a9e86dfb229f8e08c0ecf6c0eb8a7039",
+  "display": {
+    "comparison": {
+      "display_array_order": "mri_transposed_to_j_i_scatter_x_i_y_j",
+      "displayed_spots": 46,
+      "paired": true
+    },
+    "region": {
+      "candidate_region_spots": 84,
+      "display_array_order": "mri_transposed_to_j_i_scatter_x_i_y_j",
+      "displayed_region_spots": 12,
+      "measured_patient_protein": false
+    },
+    "structure": {
+      "functional_effect_inferred": false,
+      "structure_job_ids": [
+        "0bab4e98f16890d9d7e56494",
+        "36d5340d6c4e2c12896d9bf7",
+        "8aaacc2b03e5d8d7520d3e06"
+      ],
+      "structures_displayed": 3
+    },
+    "tissue-baseline.png": {
+      "cells_resolved": false,
+      "clinical_release": false,
+      "display_array_order": "mri_transposed_to_j_i_scatter_x_i_y_j",
+      "displayed_spots": 46,
+      "interval_kind": "scenario_range",
+      "interval_level": 0.9,
+      "pointwise_not_simultaneous": true,
+      "selected_joint_draw_id": "joint-000000",
+      "slab_candidate_spots": 124,
+      "unsupported_regions_not_zero": true
+    },
+    "tissue-perturbed.png": {
+      "cells_resolved": false,
+      "clinical_release": false,
+      "display_array_order": "mri_transposed_to_j_i_scatter_x_i_y_j",
+      "displayed_spots": 46,
+      "interval_kind": "scenario_range",
+      "interval_level": 0.9,
+      "pointwise_not_simultaneous": true,
+      "selected_joint_draw_id": "joint-000000",
+      "slab_candidate_spots": 124,
+      "unsupported_regions_not_zero": true
+    }
+  },
+  "effective_resolution": "coarse_spots_no_cells_or_micron_scale_niches_resolved",
+  "eligible_for_training": false,
+  "endpoint": "tissue_viable_fraction",
+  "estimate": "tissue-summary.json#/regional_statistics",
+  "implementation_hashes": {
+    "integrations/protein_function_evidence.py": "8d08afaeee492f57e7e5b8c613f0c7cbcff1cae7ccdf19d5318f7e787f8e79f4",
+    "model/protein_tissue_bridge.py": "7771cb0dbb31b0888852d88691aef2c06bcd3fc7906fd491e92cfe18bca07074",
+    "model/protein_tissue_uncertainty.py": "72c2b707483cc749f3a68d0d40812e7f41888b8ac911489cbadbfd9d054dac77",
+    "rendering/protein_tissue_view.py": "4e3d190f12f0b039ca5f4a6becc51966d2ab814ff885c9b11a61a88994579333",
+    "workflows/protein_tissue_bridge.py": "f2e52375a150ae842d3c7f4a8323ce72eb878c272e3dc584f39cfcc8b2e186b2"
+  },
+  "interval_bounds": {
+    "artifact": "tissue-summary.json",
+    "kind": "scenario_range",
+    "level": 0.9,
+    "pointwise_not_simultaneous": true,
+    "target": "tissue_viable_fraction"
+  },
+  "joint_draw_ids": [
+    "joint-000000",
+    "joint-000001",
+    "joint-000002",
+    "joint-000003",
+    "joint-000004",
+    "joint-000005",
+    "joint-000006",
+    "joint-000007",
+    "joint-000008",
+    "joint-000009",
+    "joint-000010",
+    "joint-000011",
+    "joint-000012",
+    "joint-000013",
+    "joint-000014",
+    "joint-000015",
+    "joint-000016",
+    "joint-000017",
+    "joint-000018",
+    "joint-000019",
+    "joint-000020",
+    "joint-000021",
+    "joint-000022",
+    "joint-000023",
+    "joint-000024",
+    "joint-000025",
+    "joint-000026",
+    "joint-000027",
+    "joint-000028",
+    "joint-000029",
+    "joint-000030",
+    "joint-000031",
+    "joint-000032",
+    "joint-000033",
+    "joint-000034",
+    "joint-000035",
+    "joint-000036",
+    "joint-000037",
+    "joint-000038",
+    "joint-000039",
+    "joint-000040",
+    "joint-000041",
+    "joint-000042",
+    "joint-000043",
+    "joint-000044",
+    "joint-000045",
+    "joint-000046",
+    "joint-000047",
+    "joint-000048",
+    "joint-000049",
+    "joint-000050",
+    "joint-000051",
+    "joint-000052",
+    "joint-000053",
+    "joint-000054",
+    "joint-000055",
+    "joint-000056",
+    "joint-000057",
+    "joint-000058",
+    "joint-000059",
+    "joint-000060",
+    "joint-000061",
+    "joint-000062",
+    "joint-000063"
+  ],
+  "linkage_origin": "reference_transfer_synthetic_rna_region_to_cached_predicted_structure",
+  "measured_patient_protein": false,
+  "mode": "assumed_scenario",
+  "model_form_ids": [
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "multiplicative_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1",
+    "saturating_v1"
+  ],
+  "normalized_draw_weights": [
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625,
+    0.015625
+  ],
+  "numerical_error_mc_diagnostics": "uncertainty-ledger.json",
+  "observed_transcriptomes": 0,
+  "ood_flags": [
+    "molecular_function_unmeasured",
+    "cell_rate_mapping_assumed",
+    "coarse_spatial_support",
+    "matched_tissue_validation_unavailable"
+  ],
+  "parameter_source_ledger": {
+    "base_proliferation_per_day": 0.08,
+    "clearance_per_day": 0.01,
+    "death_per_day": 0.02,
+    "oxygen_death_multiplier": 0.5,
+    "oxygen_proliferation_floor": 0.25,
+    "saturation_scale": 1.0,
+    "source": "authored_numerical_scenario_not_assay_calibrated",
+    "units": "day^-1_except_dimensionless_modifiers"
+  },
+  "protein_sequence_context_structure": {
+    "domain_receipt": "assumed_scenario_only",
+    "exact_context_qualified": false,
+    "functional_assay_receipt": "unavailable",
+    "gene": "ERBB2",
+    "model_receipt": "not_fitted",
+    "patient_genotype_verified": false,
+    "sequence_hashes": {
+      "0bab4e98f16890d9d7e56494": "2ff7f7cd287950e4eb1dc6b791e24cf51e446774dfa26dc94aa1e727d9b1b73c",
+      "36d5340d6c4e2c12896d9bf7": "c89a2c1ddbc5d0434c1135e6267164e48dff68415a355e71f82204c9ff15dfab",
+      "8aaacc2b03e5d8d7520d3e06": "b0f6e0fb0a4f09de4d3a76410e13d1d5139fe7498197272f6d432c11eb5be8cc"
+    },
+    "structure_hashes": {
+      "0bab4e98f16890d9d7e56494": "d18ced421b0cac0722e65c144a619641c4123b3922aefd8ec11bab47d364010a",
+      "36d5340d6c4e2c12896d9bf7": "e2e682b5fb5dd6712886629952bbe16bacac1de40f29636ab69fd460de7b138d",
+      "8aaacc2b03e5d8d7520d3e06": "0f2ca6357759c635b2fa80f73be6f80e1df9bb7377b62864298e4d11dca5a3c8"
+    }
+  },
+  "regional_statistic_definition": "per_joint_draw_spot_volume_weighted_mean_then_scenario_summary",
+  "resource_use": {
+    "folding_jobs": 0,
+    "large_downloads": 0,
+    "paid_api_calls": 0,
+    "remote_gpu_jobs": 0,
+    "training_jobs": 0
+  },
+  "schema_version": "talos.protein-tissue-bridge.v1",
+  "source_files_modified": false,
+  "source_mask": {
+    "bytes": 20086,
+    "relative": "data/ispy1-tumor-seg/NIfTI-Files/masks_stv_manual/ISPY1_1002.nii.gz",
+    "sha256": "752f3da7f63475c192902f2feb848a569378b49de2287ee2da323f3cfd209a71"
+  },
+  "source_mri": {
+    "bytes": 5516430,
+    "relative": "data/ispy1-tumor-seg/NIfTI-Files/images_bias-corrected_nifti/ISPY1_1002/ISPY1_1002_DCE_0001_N3.nii.gz",
+    "sha256": "f841957a576f271ffa78043acfe42ec6a4d2d404f9d2fd8ee73719e717d8aff4"
+  },
+  "source_observation_origins": {
+    "mask": "expert_annotation",
+    "molecular_rates": "authored_assumption",
+    "mri": "measured",
+    "spatial_rna": "synthetic",
+    "structures": "predicted"
+  },
+  "source_scenario": {
+    "relative": "experiments/protein-tissue-bridge/scenario.json",
+    "sha256": "d3ab61a1613fca3c42fab1de5d64331d99036b191a01a38629fd1e2a11929976"
+  },
+  "source_st": {
+    "artifact_sha256": "dd167d0cf780630ddb812de7304b20105c669a19592252a77d481331c7f333b8",
+    "file_sha256": "75b6d6c524ff483b9353d7fdf3700800571adf66378c807aeae91d9ca7dcb9c8",
+    "relative": "experiments/ispy1-spatial-mri/ISPY1_1002"
+  },
+  "source_structure_index": {
+    "bytes": 14582,
+    "relative": "experiments/protein-structures/index.json",
+    "sha256": "cdf48db8acc3d4a67a08b31ac19f6d9bb4340b0f0fe1acabf2aed8e6f3b03cb6",
+    "status": "present"
+  },
+  "state_names": [
+    "tissue_viable_fraction",
+    "tissue_necrotic_fraction",
+    "tissue_remaining_fraction"
+  ],
+  "status": "reference_evidence_and_assumed_scenario",
+  "structure_audit_summary": {
+    "distinct_coordinate_count": 3,
+    "exact_duplicate_coordinate_groups": [],
+    "index_entries": 31,
+    "missing_entries": 0,
+    "reference_view_eligible_job_ids": [
+      "0bab4e98f16890d9d7e56494",
+      "36d5340d6c4e2c12896d9bf7",
+      "8aaacc2b03e5d8d7520d3e06"
+    ],
+    "target_entries": 3
+  },
+  "supported_mask": "tissue-ensemble.npz#/supported_mask",
+  "synthetic": true,
+  "time_unit": "days",
+  "time_value": 30,
+  "unavailable_reasons": [
+    "functional_assay_unqualified",
+    "cell_rate_mapping_assumed",
+    "matched_tissue_validation_unavailable"
+  ],
+  "units": "dimensionless_fraction"
+}

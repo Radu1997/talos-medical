@@ -1,0 +1,117 @@
+# --- Secrets / local config (never commit) ---
+config/local.toml
+config/crawl.local.toml
+config/google-drive-token*.json
+config/pre-vultr-switch.local.toml
+*.local.toml
+*token*.json
+.ssh/
+*.pem
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.maturin/
+
+# --- Virtualenvs / package caches ---
+.venv/
+.venv-*/
+pip-*/
+pip-*
+torchinductor_*/
+*.whl
+
+# --- Heavy / generated data ---
+data/
+experiments/
+artifacts/
+archive/
+corpora/
+reports/
+*.dcm
+*.nii
+*.nii.gz
+*.npz
+*.pt
+*.safetensors
+*.ckpt
+*.h5
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gz
+
+# --- Model / HF caches ---
+.hf-cache-*/
+.hf-*/
+.localdeps/
+data_current/
+
+# --- Temp / OS ---
+.tmp*
+tmp*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+
+# --- Misc local state ---
+.plotting/
+.pytest_cache/
+.dmypy.json
+jira/scrum-ledger.json
+.chart-data-*/
+.grant-pitch-build/
+.openfe/
+.webbridge-*/
+webbridge-*.json
+audit.jsonl
+chatgpt-talos-transcript.txt
+pytest-of-radur/
+verify_stack.py
+deploy_stack.py
+MinGit-*.zip
+git-portable/
+
+# --- Outer artifact repository allowlist (keep this block last) ---
+# Ignore every other root entry, including the nested src/onkorag repository.
+/*
+!.gitignore
+!artifact-versioning.md
+
+# Focused outer-workspace test code only.
+!tests/
+tests/*
+!tests/test_protein_function_evidence.py
+!tests/test_protein_tissue_bridge.py
+!tests/test_protein_tissue_uncertainty.py
+!tests/test_protein_tissue_view.py
+
+# Assay metadata, code, reports, and acquisition contracts.
+!experiments/
+experiments/*
+!experiments/protein-tissue-assays/
+experiments/protein-tissue-assays/*
+!experiments/protein-tissue-assays/zabransky-2015-erbb2-q0q1/
+experiments/protein-tissue-assays/zabransky-2015-erbb2-q0q1/sources/
+experiments/protein-tissue-assays/zabransky-2015-erbb2-q0q1/derived/
+experiments/protein-tissue-assays/zabransky-2015-erbb2-q0q1/__pycache__/
+experiments/protein-tissue-assays/zabransky-2015-erbb2-q0q1/validation-receipt.json
+
+# Scenario metadata and text reports, never dense payloads or structure binaries.
+!experiments/protein-tissue-bridge/
+experiments/protein-tissue-bridge/*
+!experiments/protein-tissue-bridge/scenario.json
+!experiments/protein-tissue-bridge/ISPY1_1002/
+experiments/protein-tissue-bridge/ISPY1_1002/*
+!experiments/protein-tissue-bridge/ISPY1_1002/9c8df1cf77732b7ef0796a18/
+experiments/protein-tissue-bridge/ISPY1_1002/9c8df1cf77732b7ef0796a18/structures/
+experiments/protein-tissue-bridge/ISPY1_1002/9c8df1cf77732b7ef0796a18/*.png
+experiments/protein-tissue-bridge/ISPY1_1002/9c8df1cf77732b7ef0796a18/*.npz

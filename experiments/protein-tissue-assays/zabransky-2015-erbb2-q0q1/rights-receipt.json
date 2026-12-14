@@ -1,0 +1,97 @@
+{
+  "schema_version": "talos.q0q1.rights-receipt.v1",
+  "created_at": "2026-12-14T00:11:31.141875+00:00",
+  "overall_status": "unresolved_fail_closed",
+  "allowed_current_use": [
+    "read the publicly retrieved article and supplement",
+    "extract factual source, variant, methods, and context metadata for Q0/Q1",
+    "retain local qualification copies with immutable hashes; no redistribution claim"
+  ],
+  "blocked_uses": [
+    "redistribute article or supplement bytes as an open dataset",
+    "treat article, supplement, figures, or numeric content as explicitly licensed derivative-model training data",
+    "claim unrestricted sequence redistribution or derivative rights beyond the NCBI policy statement",
+    "proceed to model fitting or training under this Q0/Q1 authorization"
+  ],
+  "rights_classes": [
+    "permitted",
+    "restricted",
+    "unknown"
+  ],
+  "article_and_supplement": {
+    "source_ids": [
+      "zabransky_article_html",
+      "zabransky_article_pdf",
+      "zabransky_supplement"
+    ],
+    "article_license": "not_stated_in_retrieved_article_or_supplement",
+    "europepmc_isOpenAccess": "N",
+    "research_reading_and_factual_metadata_extraction": "permitted",
+    "redistribution": "restricted",
+    "derivative_model_rights": "unknown",
+    "training_permission": "unknown_fail_closed",
+    "reason": "No explicit open license was found. Europe PMC marks the record not open access; PMC says standard copyright applies in the absence of a contrary statement.",
+    "evidence": [
+      {
+        "source_id": "europepmc_article_metadata",
+        "locator": "resultList.result[0].isOpenAccess",
+        "verbatim": "N"
+      },
+      {
+        "source_id": "pmc_copyright",
+        "locator": "PMC Copyright Notice, opening paragraphs",
+        "verbatim": "In the absence of a copyright statement, users should assume that standard copyright protection applies, unless the article contains an explicit statement to the contrary."
+      },
+      {
+        "source_id": "pmc_copyright",
+        "locator": "PMC Copyright Notice, reuse paragraph",
+        "verbatim": "Transmission, reproduction, or reuse of protected material, beyond the license terms or those allowed by the fair use principles of the copyright laws, requires the written permission of the copyright owners."
+      }
+    ]
+  },
+  "ncbi_sequence_records": {
+    "source_ids": [
+      "nm_004448_3_fasta",
+      "nm_004448_3_genbank",
+      "nm_004448_4_fasta",
+      "nm_004448_4_genbank",
+      "np_004439_2_fasta",
+      "np_004439_2_genbank"
+    ],
+    "research_use": "permitted",
+    "redistribution": "unknown",
+    "derivative_model_rights": "unknown",
+    "training_permission": "unknown_fail_closed_under_this_receipt",
+    "reason": "NCBI itself places no restrictions on molecular-data use or distribution, but expressly cannot grant unrestricted rights for submitter claims. This receipt does not convert that policy into blanket permission.",
+    "evidence": [
+      {
+        "source_id": "ncbi_data_use_policy",
+        "locator": "Molecular Data Usage",
+        "verbatim": "NCBI itself places no restrictions on the use or distribution of the data contained therein."
+      },
+      {
+        "source_id": "ncbi_data_use_policy",
+        "locator": "Molecular Data Usage",
+        "verbatim": "NCBI cannot provide comment or unrestricted permission concerning the use, copying, or distribution of the information contained in the molecular databases."
+      }
+    ]
+  },
+  "numeric_observation_files": {
+    "status": "not_available_in_source_package",
+    "raw_replicate_level_data_downloaded": false,
+    "figure_digitization_performed": false,
+    "rights_assessment": "not_applicable_until_a_real_numeric_file_is_acquired"
+  },
+  "privacy_and_consent": {
+    "patient_records_used": false,
+    "established_cell_lines_only": true,
+    "donor_identifiers": "not_reported",
+    "restricted_data_accessed": false
+  },
+  "contact_receipt": {
+    "author_contact_performed": false,
+    "rights_holder_contact_performed": false,
+    "reason": "contact was not authorized; unresolved rights are reported rather than bypassed"
+  },
+  "decision": "metadata_and_context_inventory_only; no training, redistribution, or derivative-model permission is claimed"
+}

@@ -1,0 +1,863 @@
+{
+  "clinical_release": false,
+  "distinct_coordinate_count": 3,
+  "eligible_for_training": false,
+  "entries": [
+    {
+      "chains": [
+        {
+          "ca_residues": 1255,
+          "chain": "A",
+          "observed_sequence_sha256": "2ff7f7cd287950e4eb1dc6b791e24cf51e446774dfa26dc94aa1e727d9b1b73c",
+          "represented_polymer_residues": 1255,
+          "residue_number_max": 1255,
+          "residue_number_min": 1
+        }
+      ],
+      "clinical_release": false,
+      "confidence": {
+        "ca_b_factor_mean": 64.68399522485011,
+        "semantics": "prediction_confidence_only_not_activity_abundance_or_physical_occupancy",
+        "summary": {
+          "chains_ptm": {
+            "0": 0.364764928817749
+          },
+          "complex_ipde": 0.0,
+          "complex_iplddt": 0.6468401551246643,
+          "complex_pde": 2.1213831901550293,
+          "complex_plddt": 0.6468401551246643,
+          "confidence_score": 0.5904251337051392,
+          "iptm": 0.0,
+          "ligand_iptm": 0.0,
+          "pair_chains_iptm": {
+            "0": {
+              "0": 0.364764928817749
+            }
+          },
+          "protein_iptm": 0.0,
+          "ptm": 0.364764928817749
+        }
+      },
+      "context": {
+        "chains": [
+          {
+            "chain_id": 0,
+            "chain_name": "A",
+            "cluster_id": -1,
+            "entity_id": 0,
+            "mol_type": 0,
+            "msa_id": -1,
+            "num_residues": 1255,
+            "valid": true
+          }
+        ],
+        "checkpoint": null,
+        "checkpoint_status": "unknown",
+        "cofactors": null,
+        "exact_context_qualified": false,
+        "inference_hparams_sha256": "6bb238464dd4996f33b23ff2d3a2045bf638e87619d947663d060cd4a3a89454",
+        "ligands": null,
+        "msa_ids": [
+          -1
+        ],
+        "msa_status": "unavailable",
+        "ptms": null,
+        "represented_chain_ids": [
+          "A"
+        ],
+        "stoichiometry": {
+          "A": 1
+        },
+        "templates": [],
+        "unknown_context_fields": [
+          "ligands",
+          "cofactors",
+          "ptms",
+          "checkpoint",
+          "isoform"
+        ]
+      },
+      "coordinate_sha256": "db648488f434925a2b647603930e07f8b597b1302b25ad22d1c2433bf1dbebd6",
+      "coordinate_units": "angstrom",
+      "entity_sequence_sha256": "2ff7f7cd287950e4eb1dc6b791e24cf51e446774dfa26dc94aa1e727d9b1b73c",
+      "evidence_files": {
+        "confidence": {
+          "bytes": 440,
+          "relative": "data/hf-results/outputs/0bab4e98f16890d9d7e56494/boltz_results_0bab4e98f16890d9d7e56494/predictions/0bab4e98f16890d9d7e56494/confidence_0bab4e98f16890d9d7e56494_model_0.json",
+          "sha256": "f7fa901bcc3478097a76efd07998606e51be335697ed7dea8a04113630b6eb82",
+          "status": "present"
+        },
+        "hyperparameters": {
+          "bytes": 4148,
+          "relative": "data/hf-results/outputs/0bab4e98f16890d9d7e56494/boltz_results_0bab4e98f16890d9d7e56494/lightning_logs/version_0/hparams.yaml",
+          "sha256": "6bb238464dd4996f33b23ff2d3a2045bf638e87619d947663d060cd4a3a89454",
+          "status": "present"
+        },
+        "pae": {
+          "arrays": [
+            {
+              "dtype": "float32",
+              "name": "pae",
+              "shape": [
+                1255,
+                1255
+              ]
+            }
+          ],
+          "bytes": 5294699,
+          "relative": "data/hf-results/outputs/0bab4e98f16890d9d7e56494/boltz_results_0bab4e98f16890d9d7e56494/predictions/0bab4e98f16890d9d7e56494/pae_0bab4e98f16890d9d7e56494_model_0.npz",
+          "sha256": "4f29d100ed0554706b6a288302b3ab03413c78fd7ab8a8d31350134c3ad75589",
+          "status": "present"
+        },
+        "plddt": {
+          "arrays": [
+            {
+              "dtype": "float32",
+              "name": "plddt",
+              "shape": [
+                1255
+              ]
+            }
+          ],
+          "bytes": 4651,
+          "relative": "data/hf-results/outputs/0bab4e98f16890d9d7e56494/boltz_results_0bab4e98f16890d9d7e56494/predictions/0bab4e98f16890d9d7e56494/plddt_0bab4e98f16890d9d7e56494_model_0.npz",
+          "sha256": "446a1c1f45df4778cdbfc565b4aac17eb79bb57c6cf14e198d570a38cb8bb493",
+          "status": "present"
+        },
+        "processed_manifest": {
+          "bytes": 517,
+          "relative": "data/hf-results/outputs/0bab4e98f16890d9d7e56494/boltz_results_0bab4e98f16890d9d7e56494/processed/manifest.json",
+          "sha256": "63feaaf48c2e47905a2125916ee38940d22dea6001f506e8d5b10730abd54afc",
+          "status": "present"
+        }
+      },
+      "full_length_relative_to_cif_entity": true,
+      "functional_calibration_status": "blocked_no_qualified_assay",
+      "gene": "ERBB2",
+      "geometry_features": {
+        "binding_measurement": null,
+        "clinical_release": false,
+        "confidence": {
+          "mean_plddt": 64.68399522485011,
+          "pae_sha256": "4f29d100ed0554706b6a288302b3ab03413c78fd7ab8a8d31350134c3ad75589",
+          "semantics": "structure_prediction_confidence_only"
+        },
+        "delta_delta_g": null,
+        "feature_schema": "talos.spatial-mri.proteome-atlas.v1",
+        "functional_effect_requires_independent_assay": true,
+        "geometry": {
+          "chains": [
+            "A"
+          ],
+          "ligands": [],
+          "represented_residues": 1255
+        },
+        "protein_abundance": null,
+        "rna_abundance_effect": null,
+        "tissue_growth_effect": null
+      },
+      "index_length": 1241,
+      "index_length_mismatch": true,
+      "isoform_status": "not_independently_verified",
+      "job_id": "0bab4e98f16890d9d7e56494",
+      "mutation_label": null,
+      "patient_genotype_verified": false,
+      "physical_equilibrium_ensemble": false,
+      "protein_presence": "unknown",
+      "qc": {
+        "confidence_does_not_override_qc": true,
+        "full_length": true,
+        "origin": "predicted",
+        "qc_pass": true,
+        "reasons": [],
+        "residue_coverage": 1.0
+      },
+      "qc_scope": "sequence_mapping_CA_geometry_only_not_full_atomistic_chemical_validation",
+      "represented_domains": "not_independently_annotated",
+      "residue_coverage": 1.0,
+      "schema_version": "talos.protein-function-evidence.v1",
+      "sequence_comparison": {
+        "different_residues": [],
+        "length_difference": 0,
+        "reference_is_not_wild_type_assignment": true,
+        "reference_job_id": "0bab4e98f16890d9d7e56494"
+      },
+      "sequence_length": 1255,
+      "sequence_sha256": "2ff7f7cd287950e4eb1dc6b791e24cf51e446774dfa26dc94aa1e727d9b1b73c",
+      "source": {
+        "bytes": 865824,
+        "relative": "data/hf-results/outputs/0bab4e98f16890d9d7e56494/boltz_results_0bab4e98f16890d9d7e56494/predictions/0bab4e98f16890d9d7e56494/0bab4e98f16890d9d7e56494_model_0.cif",
+        "sha256": "d18ced421b0cac0722e65c144a619641c4123b3922aefd8ec11bab47d364010a",
+        "status": "present"
+      },
+      "status": "reference_view_eligible",
+      "uniprot_declared": "P04626",
+      "warnings": [
+        "index_length_disagrees_with_actual_cif_sequence",
+        "null_mutation_label_does_not_establish_wild_type"
+      ],
+      "wild_type_status": "unknown"
+    },
+    {
+      "cif": "data/hf-results/outputs/287c4e2e87ca51347affed39/boltz_results_287c4e2e87ca51347affed39/predictions/287c4e2e87ca51347affed39/287c4e2e87ca51347affed39_model_0.cif",
+      "cif_sha256": "1d590dbf3eb5789d6055e8ab0b159617afc9ebc391f8cb4992678c3a63bc754a",
+      "file_present": true,
+      "gene": "TET2",
+      "job_id": "287c4e2e87ca51347affed39",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/2b16c26bb10ef967a94af5f2/boltz_results_2b16c26bb10ef967a94af5f2/predictions/2b16c26bb10ef967a94af5f2/2b16c26bb10ef967a94af5f2_model_0.cif",
+      "cif_sha256": "a1d7c160e92b3364c50315c36a2dff5a70cba55f465238f19c317691ef52d2cc",
+      "file_present": true,
+      "gene": "PIK3CA",
+      "job_id": "2b16c26bb10ef967a94af5f2",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/30411d314d7c6e348c96eac4/boltz_results_30411d314d7c6e348c96eac4/predictions/30411d314d7c6e348c96eac4/30411d314d7c6e348c96eac4_model_0.cif",
+      "cif_sha256": "58432356c42d9439999337f263f60bcd320c3a81650e04f578af0197f781ecdb",
+      "file_present": true,
+      "gene": "TP53",
+      "job_id": "30411d314d7c6e348c96eac4",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs-large/35baa5d48fbd502321a0a28a/boltz_results_35baa5d48fbd502321a0a28a/predictions/35baa5d48fbd502321a0a28a/35baa5d48fbd502321a0a28a_model_0.cif",
+      "cif_sha256": "1fdfd101fc2317124e3d722cc202769186977d9d789b8451f08589b23dcb5c66",
+      "file_present": true,
+      "gene": "ROS1",
+      "job_id": "35baa5d48fbd502321a0a28a",
+      "status": "excluded_non_target"
+    },
+    {
+      "chains": [
+        {
+          "ca_residues": 1255,
+          "chain": "A",
+          "observed_sequence_sha256": "c89a2c1ddbc5d0434c1135e6267164e48dff68415a355e71f82204c9ff15dfab",
+          "represented_polymer_residues": 1255,
+          "residue_number_max": 1255,
+          "residue_number_min": 1
+        }
+      ],
+      "clinical_release": false,
+      "confidence": {
+        "ca_b_factor_mean": 64.76320869324216,
+        "semantics": "prediction_confidence_only_not_activity_abundance_or_physical_occupancy",
+        "summary": {
+          "chains_ptm": {
+            "0": 0.3689650297164917
+          },
+          "complex_ipde": 0.0,
+          "complex_iplddt": 0.6476321220397949,
+          "complex_pde": 2.1376211643218994,
+          "complex_plddt": 0.6476321220397949,
+          "confidence_score": 0.5918987393379211,
+          "iptm": 0.0,
+          "ligand_iptm": 0.0,
+          "pair_chains_iptm": {
+            "0": {
+              "0": 0.3689650297164917
+            }
+          },
+          "protein_iptm": 0.0,
+          "ptm": 0.3689650297164917
+        }
+      },
+      "context": {
+        "chains": [
+          {
+            "chain_id": 0,
+            "chain_name": "A",
+            "cluster_id": -1,
+            "entity_id": 0,
+            "mol_type": 0,
+            "msa_id": -1,
+            "num_residues": 1255,
+            "valid": true
+          }
+        ],
+        "checkpoint": null,
+        "checkpoint_status": "unknown",
+        "cofactors": null,
+        "exact_context_qualified": false,
+        "inference_hparams_sha256": "6bb238464dd4996f33b23ff2d3a2045bf638e87619d947663d060cd4a3a89454",
+        "ligands": null,
+        "msa_ids": [
+          -1
+        ],
+        "msa_status": "unavailable",
+        "ptms": null,
+        "represented_chain_ids": [
+          "A"
+        ],
+        "stoichiometry": {
+          "A": 1
+        },
+        "templates": [],
+        "unknown_context_fields": [
+          "ligands",
+          "cofactors",
+          "ptms",
+          "checkpoint",
+          "isoform"
+        ]
+      },
+      "coordinate_sha256": "05a51fe0776f84273c1cf6789a98c824b789a382a77193ae61bcfa5dee6275f0",
+      "coordinate_units": "angstrom",
+      "entity_sequence_sha256": "c89a2c1ddbc5d0434c1135e6267164e48dff68415a355e71f82204c9ff15dfab",
+      "evidence_files": {
+        "confidence": {
+          "bytes": 443,
+          "relative": "data/hf-results/outputs/36d5340d6c4e2c12896d9bf7/boltz_results_36d5340d6c4e2c12896d9bf7/predictions/36d5340d6c4e2c12896d9bf7/confidence_36d5340d6c4e2c12896d9bf7_model_0.json",
+          "sha256": "b8de5282fc0eb64003c1bfc5e8e0b982d7fe9556a4091aeb9b07aa2900d058cb",
+          "status": "present"
+        },
+        "hyperparameters": {
+          "bytes": 4148,
+          "relative": "data/hf-results/outputs/36d5340d6c4e2c12896d9bf7/boltz_results_36d5340d6c4e2c12896d9bf7/lightning_logs/version_0/hparams.yaml",
+          "sha256": "6bb238464dd4996f33b23ff2d3a2045bf638e87619d947663d060cd4a3a89454",
+          "status": "present"
+        },
+        "pae": {
+          "arrays": [
+            {
+              "dtype": "float32",
+              "name": "pae",
+              "shape": [
+                1255,
+                1255
+              ]
+            }
+          ],
+          "bytes": 5285915,
+          "relative": "data/hf-results/outputs/36d5340d6c4e2c12896d9bf7/boltz_results_36d5340d6c4e2c12896d9bf7/predictions/36d5340d6c4e2c12896d9bf7/pae_36d5340d6c4e2c12896d9bf7_model_0.npz",
+          "sha256": "8a696bd113208a9da8a13266a8ac11cc4ddcf3f4b4087578a77a6a2c8e851690",
+          "status": "present"
+        },
+        "plddt": {
+          "arrays": [
+            {
+              "dtype": "float32",
+              "name": "plddt",
+              "shape": [
+                1255
+              ]
+            }
+          ],
+          "bytes": 4656,
+          "relative": "data/hf-results/outputs/36d5340d6c4e2c12896d9bf7/boltz_results_36d5340d6c4e2c12896d9bf7/predictions/36d5340d6c4e2c12896d9bf7/plddt_36d5340d6c4e2c12896d9bf7_model_0.npz",
+          "sha256": "0a2230193a22ac5788f5e9e07774b773ecb84f9595e4837c88ce704482cb597b",
+          "status": "present"
+        },
+        "processed_manifest": {
+          "bytes": 517,
+          "relative": "data/hf-results/outputs/36d5340d6c4e2c12896d9bf7/boltz_results_36d5340d6c4e2c12896d9bf7/processed/manifest.json",
+          "sha256": "d8d3b1ea37eba308f268f7a1d7c378f3de4ca9b3b46828ef98bfc1c0a21243e2",
+          "status": "present"
+        }
+      },
+      "full_length_relative_to_cif_entity": true,
+      "functional_calibration_status": "blocked_no_qualified_assay",
+      "gene": "ERBB2",
+      "geometry_features": {
+        "binding_measurement": null,
+        "clinical_release": false,
+        "confidence": {
+          "mean_plddt": 64.76320869324216,
+          "pae_sha256": "8a696bd113208a9da8a13266a8ac11cc4ddcf3f4b4087578a77a6a2c8e851690",
+          "semantics": "structure_prediction_confidence_only"
+        },
+        "delta_delta_g": null,
+        "feature_schema": "talos.spatial-mri.proteome-atlas.v1",
+        "functional_effect_requires_independent_assay": true,
+        "geometry": {
+          "chains": [
+            "A"
+          ],
+          "ligands": [],
+          "represented_residues": 1255
+        },
+        "protein_abundance": null,
+        "rna_abundance_effect": null,
+        "tissue_growth_effect": null
+      },
+      "index_length": 1241,
+      "index_length_mismatch": true,
+      "isoform_status": "not_independently_verified",
+      "job_id": "36d5340d6c4e2c12896d9bf7",
+      "mutation_label": null,
+      "patient_genotype_verified": false,
+      "physical_equilibrium_ensemble": false,
+      "protein_presence": "unknown",
+      "qc": {
+        "confidence_does_not_override_qc": true,
+        "full_length": true,
+        "origin": "predicted",
+        "qc_pass": true,
+        "reasons": [],
+        "residue_coverage": 1.0
+      },
+      "qc_scope": "sequence_mapping_CA_geometry_only_not_full_atomistic_chemical_validation",
+      "represented_domains": "not_independently_annotated",
+      "residue_coverage": 1.0,
+      "schema_version": "talos.protein-function-evidence.v1",
+      "sequence_comparison": {
+        "different_residues": [
+          {
+            "candidate_aa": "N",
+            "position_1_based": 427,
+            "reference_aa": "K"
+          },
+          {
+            "candidate_aa": "L",
+            "position_1_based": 777,
+            "reference_aa": "V"
+          }
+        ],
+        "length_difference": 0,
+        "reference_is_not_wild_type_assignment": true,
+        "reference_job_id": "0bab4e98f16890d9d7e56494"
+      },
+      "sequence_length": 1255,
+      "sequence_sha256": "c89a2c1ddbc5d0434c1135e6267164e48dff68415a355e71f82204c9ff15dfab",
+      "source": {
+        "bytes": 865661,
+        "relative": "data/hf-results/outputs/36d5340d6c4e2c12896d9bf7/boltz_results_36d5340d6c4e2c12896d9bf7/predictions/36d5340d6c4e2c12896d9bf7/36d5340d6c4e2c12896d9bf7_model_0.cif",
+        "sha256": "e2e682b5fb5dd6712886629952bbe16bacac1de40f29636ab69fd460de7b138d",
+        "status": "present"
+      },
+      "status": "reference_view_eligible",
+      "uniprot_declared": "P04626",
+      "warnings": [
+        "index_length_disagrees_with_actual_cif_sequence",
+        "null_mutation_label_does_not_establish_wild_type"
+      ],
+      "wild_type_status": "unknown"
+    },
+    {
+      "cif": "data/hf-results/outputs/3b18438c72f7b7c73af9d013/boltz_results_3b18438c72f7b7c73af9d013/predictions/3b18438c72f7b7c73af9d013/3b18438c72f7b7c73af9d013_model_0.cif",
+      "cif_sha256": "49abbeb32a75f98ed5173a287f244786c089e83eb2b9658f82f7e210314b311f",
+      "file_present": true,
+      "gene": "MSH2",
+      "job_id": "3b18438c72f7b7c73af9d013",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/3b9fcd551d2cd888dda2cfb5/boltz_results_3b9fcd551d2cd888dda2cfb5/predictions/3b9fcd551d2cd888dda2cfb5/3b9fcd551d2cd888dda2cfb5_model_0.cif",
+      "cif_sha256": "8b89e1242d6cbf7fd7aef0216946bba73b2c15cb9592b8d8e31cab453f2b14a1",
+      "file_present": true,
+      "gene": "TP53",
+      "job_id": "3b9fcd551d2cd888dda2cfb5",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/415b0fcdc498863f1f8df8ef/boltz_results_415b0fcdc498863f1f8df8ef/predictions/415b0fcdc498863f1f8df8ef/415b0fcdc498863f1f8df8ef_model_0.cif",
+      "cif_sha256": "cf550127809a03c96b77402fbbf91f1c704e85e856a527c7e1338c3d0f3b67f3",
+      "file_present": true,
+      "gene": "MSH2",
+      "job_id": "415b0fcdc498863f1f8df8ef",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs-large/4c452fd9a769f524f0eb89b5/boltz_results_4c452fd9a769f524f0eb89b5/predictions/4c452fd9a769f524f0eb89b5/4c452fd9a769f524f0eb89b5_model_0.cif",
+      "cif_sha256": "75e61cfd776eeb29978cc9cfaee06aa7efab81be5939608d5284311dd980278b",
+      "file_present": true,
+      "gene": "NOTCH1",
+      "job_id": "4c452fd9a769f524f0eb89b5",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/4fe25319936cf1af725f6e43/boltz_results_4fe25319936cf1af725f6e43/predictions/4fe25319936cf1af725f6e43/4fe25319936cf1af725f6e43_model_0.cif",
+      "cif_sha256": "28a39cecab8981e86fdfb27be09b31469f9489d39870d95c2427a7626e1f803f",
+      "file_present": true,
+      "gene": "TP53",
+      "job_id": "4fe25319936cf1af725f6e43",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/5b4b3cb7ef208ab895bbb6a7/boltz_results_5b4b3cb7ef208ab895bbb6a7/predictions/5b4b3cb7ef208ab895bbb6a7/5b4b3cb7ef208ab895bbb6a7_model_0.cif",
+      "cif_sha256": "c63adc9a4dc77e198b676697f14bbf9fd07f73a972ab4afd7471e85342eea586",
+      "file_present": true,
+      "gene": "TP53",
+      "job_id": "5b4b3cb7ef208ab895bbb6a7",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/5e60596edc833c56d7830325/boltz_results_5e60596edc833c56d7830325/predictions/5e60596edc833c56d7830325/5e60596edc833c56d7830325_model_0.cif",
+      "cif_sha256": "414c3e38967d33a00b8c91b859c65765e4e469157e2976ca27d98cfa8c88d055",
+      "file_present": true,
+      "gene": "TP53",
+      "job_id": "5e60596edc833c56d7830325",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/5edb6468ae1f84c889fde221/boltz_results_5edb6468ae1f84c889fde221/predictions/5edb6468ae1f84c889fde221/5edb6468ae1f84c889fde221_model_0.cif",
+      "cif_sha256": "b75e16429d1f6e0f7b2290ea91cb46fed46dc2ed62c37e3ec8caa2f5f376cf83",
+      "file_present": true,
+      "gene": "TP53",
+      "job_id": "5edb6468ae1f84c889fde221",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs-large/6258db472c3ee9a79040f342/boltz_results_6258db472c3ee9a79040f342/predictions/6258db472c3ee9a79040f342/6258db472c3ee9a79040f342_model_0.cif",
+      "cif_sha256": "20b75a15256097b0678829020ecc994c987c4aebbba68c9191749e4388c42f15",
+      "file_present": true,
+      "gene": "NF1",
+      "job_id": "6258db472c3ee9a79040f342",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/6ea9ced5708b9a4f546021b6/boltz_results_6ea9ced5708b9a4f546021b6/predictions/6ea9ced5708b9a4f546021b6/6ea9ced5708b9a4f546021b6_model_0.cif",
+      "cif_sha256": "1c40d9545e498c9613552aafb906d07ef25b5b22c50fe99094a07bcd45cefec1",
+      "file_present": true,
+      "gene": "SF3B1",
+      "job_id": "6ea9ced5708b9a4f546021b6",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/775627d17661b43fae8d63df/boltz_results_775627d17661b43fae8d63df/predictions/775627d17661b43fae8d63df/775627d17661b43fae8d63df_model_0.cif",
+      "cif_sha256": "d82aae4ac4f6e1fff08201ce9521d6b8a64110701560f8f2b57a3b07120f6259",
+      "file_present": true,
+      "gene": "PIK3CA",
+      "job_id": "775627d17661b43fae8d63df",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/7cda8f43b5a09a570cff2f09/boltz_results_7cda8f43b5a09a570cff2f09/predictions/7cda8f43b5a09a570cff2f09/7cda8f43b5a09a570cff2f09_model_0.cif",
+      "cif_sha256": "77cdc8831dd35c516d8ad50052e8e4c8103d75b12f0a6aea8c55facb2513e134",
+      "file_present": true,
+      "gene": "TP53",
+      "job_id": "7cda8f43b5a09a570cff2f09",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/87e829d72b26ba291676d9a7/boltz_results_87e829d72b26ba291676d9a7/predictions/87e829d72b26ba291676d9a7/87e829d72b26ba291676d9a7_model_0.cif",
+      "cif_sha256": "1b434895a6dc039f6abcccaef750e50a312ebf28cbb3ef6c759e2b753324e3be",
+      "file_present": true,
+      "gene": "JAK2",
+      "job_id": "87e829d72b26ba291676d9a7",
+      "status": "excluded_non_target"
+    },
+    {
+      "chains": [
+        {
+          "ca_residues": 1255,
+          "chain": "A",
+          "observed_sequence_sha256": "b0f6e0fb0a4f09de4d3a76410e13d1d5139fe7498197272f6d432c11eb5be8cc",
+          "represented_polymer_residues": 1255,
+          "residue_number_max": 1255,
+          "residue_number_min": 1
+        }
+      ],
+      "clinical_release": false,
+      "confidence": {
+        "ca_b_factor_mean": 65.0182996301537,
+        "semantics": "prediction_confidence_only_not_activity_abundance_or_physical_occupancy",
+        "summary": {
+          "chains_ptm": {
+            "0": 0.39601486921310425
+          },
+          "complex_ipde": 0.0,
+          "complex_iplddt": 0.6501830220222473,
+          "complex_pde": 2.0520427227020264,
+          "complex_plddt": 0.6501830220222473,
+          "confidence_score": 0.5993494391441345,
+          "iptm": 0.0,
+          "ligand_iptm": 0.0,
+          "pair_chains_iptm": {
+            "0": {
+              "0": 0.39601486921310425
+            }
+          },
+          "protein_iptm": 0.0,
+          "ptm": 0.39601486921310425
+        }
+      },
+      "context": {
+        "chains": [
+          {
+            "chain_id": 0,
+            "chain_name": "A",
+            "cluster_id": -1,
+            "entity_id": 0,
+            "mol_type": 0,
+            "msa_id": -1,
+            "num_residues": 1255,
+            "valid": true
+          }
+        ],
+        "checkpoint": null,
+        "checkpoint_status": "unknown",
+        "cofactors": null,
+        "exact_context_qualified": false,
+        "inference_hparams_sha256": "6bb238464dd4996f33b23ff2d3a2045bf638e87619d947663d060cd4a3a89454",
+        "ligands": null,
+        "msa_ids": [
+          -1
+        ],
+        "msa_status": "unavailable",
+        "ptms": null,
+        "represented_chain_ids": [
+          "A"
+        ],
+        "stoichiometry": {
+          "A": 1
+        },
+        "templates": [],
+        "unknown_context_fields": [
+          "ligands",
+          "cofactors",
+          "ptms",
+          "checkpoint",
+          "isoform"
+        ]
+      },
+      "coordinate_sha256": "b1d95f7218d97813e8a5faca1367b355d85308adf4331971bc224d53de72a850",
+      "coordinate_units": "angstrom",
+      "entity_sequence_sha256": "b0f6e0fb0a4f09de4d3a76410e13d1d5139fe7498197272f6d432c11eb5be8cc",
+      "evidence_files": {
+        "confidence": {
+          "bytes": 446,
+          "relative": "data/hf-results/outputs/8aaacc2b03e5d8d7520d3e06/boltz_results_8aaacc2b03e5d8d7520d3e06/predictions/8aaacc2b03e5d8d7520d3e06/confidence_8aaacc2b03e5d8d7520d3e06_model_0.json",
+          "sha256": "543ccf25bbeaaacbce31e255eb0ba9fa13e5113ff05713edda15d8d983440ed4",
+          "status": "present"
+        },
+        "hyperparameters": {
+          "bytes": 4148,
+          "relative": "data/hf-results/outputs/8aaacc2b03e5d8d7520d3e06/boltz_results_8aaacc2b03e5d8d7520d3e06/lightning_logs/version_0/hparams.yaml",
+          "sha256": "6bb238464dd4996f33b23ff2d3a2045bf638e87619d947663d060cd4a3a89454",
+          "status": "present"
+        },
+        "pae": {
+          "arrays": [
+            {
+              "dtype": "float32",
+              "name": "pae",
+              "shape": [
+                1255,
+                1255
+              ]
+            }
+          ],
+          "bytes": 5311783,
+          "relative": "data/hf-results/outputs/8aaacc2b03e5d8d7520d3e06/boltz_results_8aaacc2b03e5d8d7520d3e06/predictions/8aaacc2b03e5d8d7520d3e06/pae_8aaacc2b03e5d8d7520d3e06_model_0.npz",
+          "sha256": "158b674bd5f803ed3d5c97e96ace0c1c48986206ca16a526a155de39625c24c6",
+          "status": "present"
+        },
+        "plddt": {
+          "arrays": [
+            {
+              "dtype": "float32",
+              "name": "plddt",
+              "shape": [
+                1255
+              ]
+            }
+          ],
+          "bytes": 4649,
+          "relative": "data/hf-results/outputs/8aaacc2b03e5d8d7520d3e06/boltz_results_8aaacc2b03e5d8d7520d3e06/predictions/8aaacc2b03e5d8d7520d3e06/plddt_8aaacc2b03e5d8d7520d3e06_model_0.npz",
+          "sha256": "389c2c6fc564bb645ca900e5d41f477e70535a56a37d28bb7e5ed512663493c1",
+          "status": "present"
+        },
+        "processed_manifest": {
+          "bytes": 517,
+          "relative": "data/hf-results/outputs/8aaacc2b03e5d8d7520d3e06/boltz_results_8aaacc2b03e5d8d7520d3e06/processed/manifest.json",
+          "sha256": "5f2e1f24e04e2bb3845d5693dc50f697286e3c60add78c21c40bcec5f4e6490a",
+          "status": "present"
+        }
+      },
+      "full_length_relative_to_cif_entity": true,
+      "functional_calibration_status": "blocked_no_qualified_assay",
+      "gene": "ERBB2",
+      "geometry_features": {
+        "binding_measurement": null,
+        "clinical_release": false,
+        "confidence": {
+          "mean_plddt": 65.0182996301537,
+          "pae_sha256": "158b674bd5f803ed3d5c97e96ace0c1c48986206ca16a526a155de39625c24c6",
+          "semantics": "structure_prediction_confidence_only"
+        },
+        "delta_delta_g": null,
+        "feature_schema": "talos.spatial-mri.proteome-atlas.v1",
+        "functional_effect_requires_independent_assay": true,
+        "geometry": {
+          "chains": [
+            "A"
+          ],
+          "ligands": [],
+          "represented_residues": 1255
+        },
+        "protein_abundance": null,
+        "rna_abundance_effect": null,
+        "tissue_growth_effect": null
+      },
+      "index_length": 1241,
+      "index_length_mismatch": true,
+      "isoform_status": "not_independently_verified",
+      "job_id": "8aaacc2b03e5d8d7520d3e06",
+      "mutation_label": null,
+      "patient_genotype_verified": false,
+      "physical_equilibrium_ensemble": false,
+      "protein_presence": "unknown",
+      "qc": {
+        "confidence_does_not_override_qc": true,
+        "full_length": true,
+        "origin": "predicted",
+        "qc_pass": true,
+        "reasons": [],
+        "residue_coverage": 1.0
+      },
+      "qc_scope": "sequence_mapping_CA_geometry_only_not_full_atomistic_chemical_validation",
+      "represented_domains": "not_independently_annotated",
+      "residue_coverage": 1.0,
+      "schema_version": "talos.protein-function-evidence.v1",
+      "sequence_comparison": {
+        "different_residues": [
+          {
+            "candidate_aa": "N",
+            "position_1_based": 427,
+            "reference_aa": "K"
+          },
+          {
+            "candidate_aa": "M",
+            "position_1_based": 767,
+            "reference_aa": "I"
+          }
+        ],
+        "length_difference": 0,
+        "reference_is_not_wild_type_assignment": true,
+        "reference_job_id": "0bab4e98f16890d9d7e56494"
+      },
+      "sequence_length": 1255,
+      "sequence_sha256": "b0f6e0fb0a4f09de4d3a76410e13d1d5139fe7498197272f6d432c11eb5be8cc",
+      "source": {
+        "bytes": 865617,
+        "relative": "data/hf-results/outputs/8aaacc2b03e5d8d7520d3e06/boltz_results_8aaacc2b03e5d8d7520d3e06/predictions/8aaacc2b03e5d8d7520d3e06/8aaacc2b03e5d8d7520d3e06_model_0.cif",
+        "sha256": "0f2ca6357759c635b2fa80f73be6f80e1df9bb7377b62864298e4d11dca5a3c8",
+        "status": "present"
+      },
+      "status": "reference_view_eligible",
+      "uniprot_declared": "P04626",
+      "warnings": [
+        "index_length_disagrees_with_actual_cif_sequence",
+        "null_mutation_label_does_not_establish_wild_type"
+      ],
+      "wild_type_status": "unknown"
+    },
+    {
+      "cif": "data/hf-results/outputs/998d087a3488e0abbd7bb75a/boltz_results_998d087a3488e0abbd7bb75a/predictions/998d087a3488e0abbd7bb75a/998d087a3488e0abbd7bb75a_model_0.cif",
+      "cif_sha256": "f07b50269d8dad0e27c851c80f4a3a3613248d19e97b4414563435724a8c7fbd",
+      "file_present": true,
+      "gene": "SMAD4",
+      "job_id": "998d087a3488e0abbd7bb75a",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/9ff1b68febb451c4fb140584/boltz_results_9ff1b68febb451c4fb140584/predictions/9ff1b68febb451c4fb140584/9ff1b68febb451c4fb140584_model_0.cif",
+      "cif_sha256": "89397c16ffffb78363345ad142a10ab049dcec3eaf2e9645cfdd5c86f9db6a18",
+      "file_present": true,
+      "gene": "FBXW7",
+      "job_id": "9ff1b68febb451c4fb140584",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/a93f1e29f98885401d5ae05f/boltz_results_a93f1e29f98885401d5ae05f/predictions/a93f1e29f98885401d5ae05f/a93f1e29f98885401d5ae05f_model_0.cif",
+      "cif_sha256": "cbcad48603557c034b6b6cc2381976b71ed828d81bd8a318daf6a00ef6d985aa",
+      "file_present": true,
+      "gene": "PIK3CA",
+      "job_id": "a93f1e29f98885401d5ae05f",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/ad3caed810a044b5ee8685ca/boltz_results_ad3caed810a044b5ee8685ca/predictions/ad3caed810a044b5ee8685ca/ad3caed810a044b5ee8685ca_model_0.cif",
+      "cif_sha256": "e617b838451c256329853ab03db0c6f46fb4986fe3798153d5ccd22e99fa58f1",
+      "file_present": true,
+      "gene": "SMO",
+      "job_id": "ad3caed810a044b5ee8685ca",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/bce7a13515147ab8ef99a0d3/boltz_results_bce7a13515147ab8ef99a0d3/predictions/bce7a13515147ab8ef99a0d3/bce7a13515147ab8ef99a0d3_model_0.cif",
+      "cif_sha256": "1122f0106f80be3b33a49844a34bda676f4526a1f0448f5ca9542e8a5052f53f",
+      "file_present": true,
+      "gene": "TP53",
+      "job_id": "bce7a13515147ab8ef99a0d3",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/c8fac7500cfa613ec88102b4/boltz_results_c8fac7500cfa613ec88102b4/predictions/c8fac7500cfa613ec88102b4/c8fac7500cfa613ec88102b4_model_0.cif",
+      "cif_sha256": "2b3789da2f300aa4c7ba16926ddf86815d0aa0ee876d8491409c4bd018ce8897",
+      "file_present": true,
+      "gene": "CDK6",
+      "job_id": "c8fac7500cfa613ec88102b4",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/ce819ec25a7aa1ecffea786d/boltz_results_ce819ec25a7aa1ecffea786d/predictions/ce819ec25a7aa1ecffea786d/ce819ec25a7aa1ecffea786d_model_0.cif",
+      "cif_sha256": "aba0cbd44557d2b6467f4fa510a8f9191afdb0d5cafbc9702c3ec761deb7f7be",
+      "file_present": true,
+      "gene": "ALK",
+      "job_id": "ce819ec25a7aa1ecffea786d",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/e6146d336bd3a31ee8e3f589/boltz_results_e6146d336bd3a31ee8e3f589/predictions/e6146d336bd3a31ee8e3f589/e6146d336bd3a31ee8e3f589_model_0.cif",
+      "cif_sha256": "5cad45387b67d9b82125faa417cd20685c1d3732842db9d19ad4f3f5bcb9d018",
+      "file_present": true,
+      "gene": "PIK3CA",
+      "job_id": "e6146d336bd3a31ee8e3f589",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/f7f500c63ae05d58d22a0635/boltz_results_f7f500c63ae05d58d22a0635/predictions/f7f500c63ae05d58d22a0635/f7f500c63ae05d58d22a0635_model_0.cif",
+      "cif_sha256": "31f0cfe1f47456ddf28176123b2efc5ba6016c88248ffe9552a8205e2f96bca9",
+      "file_present": true,
+      "gene": "MLH1",
+      "job_id": "f7f500c63ae05d58d22a0635",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/fbdf5907038d8e6261a385da/boltz_results_fbdf5907038d8e6261a385da/predictions/fbdf5907038d8e6261a385da/fbdf5907038d8e6261a385da_model_0.cif",
+      "cif_sha256": "a5e00da985b826b390710c238052c1d00fc36cf3f3c76f69a036cf39b43ae210",
+      "file_present": true,
+      "gene": "EGFR",
+      "job_id": "fbdf5907038d8e6261a385da",
+      "status": "excluded_non_target"
+    },
+    {
+      "cif": "data/hf-results/outputs/fd035a875147babcd052a104/boltz_results_fd035a875147babcd052a104/predictions/fd035a875147babcd052a104/fd035a875147babcd052a104_model_0.cif",
+      "cif_sha256": "6b245fdb6c97923734446387cf7cd2d02139972ce63f5835404db9745f944b7a",
+      "file_present": true,
+      "gene": "PIK3R1",
+      "job_id": "fd035a875147babcd052a104",
+      "status": "excluded_non_target"
+    }
+  ],
+  "exact_duplicate_coordinate_groups": [],
+  "excluded_non_target_entries": 28,
+  "functional_calibration_status": "blocked_no_qualified_assay",
+  "independence_status": "distinct_model_runs_not_a_physical_equilibrium_ensemble_or_calibrated_posterior",
+  "index_entries": 31,
+  "missing_entries": 0,
+  "null_mutation_labels_assign_wild_type": false,
+  "reference_view_eligible_job_ids": [
+    "0bab4e98f16890d9d7e56494",
+    "36d5340d6c4e2c12896d9bf7",
+    "8aaacc2b03e5d8d7520d3e06"
+  ],
+  "schema_version": "talos.protein-function-evidence.v1",
+  "selected_for_display": [
+    "0bab4e98f16890d9d7e56494"
+  ],
+  "selection_rule": "first_index_order_not_biological_ranking",
+  "source_index": {
+    "bytes": 14582,
+    "relative": "experiments/protein-structures/index.json",
+    "sha256": "cdf48db8acc3d4a67a08b31ac19f6d9bb4340b0f0fe1acabf2aed8e6f3b03cb6",
+    "status": "present"
+  },
+  "target_entries": 3,
+  "target_gene": "ERBB2"
+}

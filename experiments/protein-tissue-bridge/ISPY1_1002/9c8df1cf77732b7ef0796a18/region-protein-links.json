@@ -1,0 +1,1378 @@
+{
+  "calibration_status": "blocked_no_qualified_assay",
+  "case_id": "ISPY1_1002",
+  "cell_rate_effect": null,
+  "clinical_release": false,
+  "functional_effect": null,
+  "gene": "ERBB2",
+  "linkage_origin": "reference_transfer_synthetic_rna_region_to_cached_predicted_structure",
+  "links": [
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000535",
+      "synthetic_gene_count": 15,
+      "voxel_ijk": [
+        18,
+        22,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        16.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000545",
+      "synthetic_gene_count": 11,
+      "voxel_ijk": [
+        18,
+        26,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        16.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000546",
+      "synthetic_gene_count": 9,
+      "voxel_ijk": [
+        18,
+        26,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        16.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000547",
+      "synthetic_gene_count": 2,
+      "voxel_ijk": [
+        18,
+        26,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        16.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000555",
+      "synthetic_gene_count": 6,
+      "voxel_ijk": [
+        18,
+        30,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        16.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000556",
+      "synthetic_gene_count": 2,
+      "voxel_ijk": [
+        18,
+        30,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        16.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000557",
+      "synthetic_gene_count": 13,
+      "voxel_ijk": [
+        18,
+        30,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        16.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000558",
+      "synthetic_gene_count": 6,
+      "voxel_ijk": [
+        18,
+        30,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        16.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000566",
+      "synthetic_gene_count": 6,
+      "voxel_ijk": [
+        18,
+        34,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        16.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000567",
+      "synthetic_gene_count": 9,
+      "voxel_ijk": [
+        18,
+        34,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        16.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000568",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        18,
+        34,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        16.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000569",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        18,
+        34,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        16.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000624",
+      "synthetic_gene_count": 6,
+      "voxel_ijk": [
+        22,
+        18,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        12.199996948242188,
+        -8.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000636",
+      "synthetic_gene_count": 14,
+      "voxel_ijk": [
+        22,
+        22,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        12.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000637",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        22,
+        22,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        12.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000638",
+      "synthetic_gene_count": 4,
+      "voxel_ijk": [
+        22,
+        22,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        12.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000639",
+      "synthetic_gene_count": 8,
+      "voxel_ijk": [
+        22,
+        22,
+        38
+      ],
+      "world_ras_mm": [
+        127.0999984741211,
+        12.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000645",
+      "synthetic_gene_count": 12,
+      "voxel_ijk": [
+        22,
+        26,
+        18
+      ],
+      "world_ras_mm": [
+        107.0999984741211,
+        12.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000646",
+      "synthetic_gene_count": 12,
+      "voxel_ijk": [
+        22,
+        26,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        12.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000647",
+      "synthetic_gene_count": 11,
+      "voxel_ijk": [
+        22,
+        26,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        12.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000648",
+      "synthetic_gene_count": 3,
+      "voxel_ijk": [
+        22,
+        26,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        12.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000649",
+      "synthetic_gene_count": 10,
+      "voxel_ijk": [
+        22,
+        26,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        12.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000650",
+      "synthetic_gene_count": 17,
+      "voxel_ijk": [
+        22,
+        26,
+        38
+      ],
+      "world_ras_mm": [
+        127.0999984741211,
+        12.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000656",
+      "synthetic_gene_count": 10,
+      "voxel_ijk": [
+        22,
+        30,
+        18
+      ],
+      "world_ras_mm": [
+        107.0999984741211,
+        12.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000657",
+      "synthetic_gene_count": 14,
+      "voxel_ijk": [
+        22,
+        30,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        12.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000658",
+      "synthetic_gene_count": 8,
+      "voxel_ijk": [
+        22,
+        30,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        12.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000659",
+      "synthetic_gene_count": 8,
+      "voxel_ijk": [
+        22,
+        30,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        12.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000660",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        22,
+        30,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        12.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000661",
+      "synthetic_gene_count": 10,
+      "voxel_ijk": [
+        22,
+        30,
+        38
+      ],
+      "world_ras_mm": [
+        127.0999984741211,
+        12.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000666",
+      "synthetic_gene_count": 14,
+      "voxel_ijk": [
+        22,
+        34,
+        18
+      ],
+      "world_ras_mm": [
+        107.0999984741211,
+        12.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000667",
+      "synthetic_gene_count": 12,
+      "voxel_ijk": [
+        22,
+        34,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        12.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000668",
+      "synthetic_gene_count": 10,
+      "voxel_ijk": [
+        22,
+        34,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        12.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000669",
+      "synthetic_gene_count": 8,
+      "voxel_ijk": [
+        22,
+        34,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        12.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000670",
+      "synthetic_gene_count": 8,
+      "voxel_ijk": [
+        22,
+        34,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        12.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000677",
+      "synthetic_gene_count": 10,
+      "voxel_ijk": [
+        22,
+        38,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        12.199996948242188,
+        11.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000678",
+      "synthetic_gene_count": 3,
+      "voxel_ijk": [
+        22,
+        38,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        12.199996948242188,
+        11.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000679",
+      "synthetic_gene_count": 10,
+      "voxel_ijk": [
+        22,
+        38,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        12.199996948242188,
+        11.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000726",
+      "synthetic_gene_count": 2,
+      "voxel_ijk": [
+        26,
+        18,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        8.199996948242188,
+        -8.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000727",
+      "synthetic_gene_count": 4,
+      "voxel_ijk": [
+        26,
+        18,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        8.199996948242188,
+        -8.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000734",
+      "synthetic_gene_count": 5,
+      "voxel_ijk": [
+        26,
+        22,
+        18
+      ],
+      "world_ras_mm": [
+        107.0999984741211,
+        8.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000735",
+      "synthetic_gene_count": 12,
+      "voxel_ijk": [
+        26,
+        22,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        8.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000736",
+      "synthetic_gene_count": 12,
+      "voxel_ijk": [
+        26,
+        22,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        8.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000737",
+      "synthetic_gene_count": 5,
+      "voxel_ijk": [
+        26,
+        22,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        8.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000738",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        26,
+        22,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        8.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000739",
+      "synthetic_gene_count": 4,
+      "voxel_ijk": [
+        26,
+        22,
+        38
+      ],
+      "world_ras_mm": [
+        127.0999984741211,
+        8.199996948242188,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000745",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        26,
+        26,
+        18
+      ],
+      "world_ras_mm": [
+        107.0999984741211,
+        8.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000746",
+      "synthetic_gene_count": 4,
+      "voxel_ijk": [
+        26,
+        26,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        8.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000747",
+      "synthetic_gene_count": 10,
+      "voxel_ijk": [
+        26,
+        26,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        8.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000748",
+      "synthetic_gene_count": 5,
+      "voxel_ijk": [
+        26,
+        26,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        8.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000749",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        26,
+        26,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        8.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000750",
+      "synthetic_gene_count": 4,
+      "voxel_ijk": [
+        26,
+        26,
+        38
+      ],
+      "world_ras_mm": [
+        127.0999984741211,
+        8.199996948242188,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000755",
+      "synthetic_gene_count": 5,
+      "voxel_ijk": [
+        26,
+        30,
+        18
+      ],
+      "world_ras_mm": [
+        107.0999984741211,
+        8.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000756",
+      "synthetic_gene_count": 5,
+      "voxel_ijk": [
+        26,
+        30,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        8.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000757",
+      "synthetic_gene_count": 4,
+      "voxel_ijk": [
+        26,
+        30,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        8.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000758",
+      "synthetic_gene_count": 9,
+      "voxel_ijk": [
+        26,
+        30,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        8.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000759",
+      "synthetic_gene_count": 14,
+      "voxel_ijk": [
+        26,
+        30,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        8.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000760",
+      "synthetic_gene_count": 5,
+      "voxel_ijk": [
+        26,
+        30,
+        38
+      ],
+      "world_ras_mm": [
+        127.0999984741211,
+        8.199996948242188,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000765",
+      "synthetic_gene_count": 8,
+      "voxel_ijk": [
+        26,
+        34,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        8.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000766",
+      "synthetic_gene_count": 5,
+      "voxel_ijk": [
+        26,
+        34,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        8.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000767",
+      "synthetic_gene_count": 3,
+      "voxel_ijk": [
+        26,
+        34,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        8.199996948242188,
+        7.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000809",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        30,
+        18,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        4.1999969482421875,
+        -8.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000810",
+      "synthetic_gene_count": 8,
+      "voxel_ijk": [
+        30,
+        18,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        4.1999969482421875,
+        -8.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000811",
+      "synthetic_gene_count": 12,
+      "voxel_ijk": [
+        30,
+        18,
+        38
+      ],
+      "world_ras_mm": [
+        127.0999984741211,
+        4.1999969482421875,
+        -8.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000817",
+      "synthetic_gene_count": 6,
+      "voxel_ijk": [
+        30,
+        22,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        4.1999969482421875,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000818",
+      "synthetic_gene_count": 6,
+      "voxel_ijk": [
+        30,
+        22,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        4.1999969482421875,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000819",
+      "synthetic_gene_count": 3,
+      "voxel_ijk": [
+        30,
+        22,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        4.1999969482421875,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000820",
+      "synthetic_gene_count": 3,
+      "voxel_ijk": [
+        30,
+        22,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        4.1999969482421875,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000821",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        30,
+        22,
+        38
+      ],
+      "world_ras_mm": [
+        127.0999984741211,
+        4.1999969482421875,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000825",
+      "synthetic_gene_count": 2,
+      "voxel_ijk": [
+        30,
+        26,
+        18
+      ],
+      "world_ras_mm": [
+        107.0999984741211,
+        4.1999969482421875,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000826",
+      "synthetic_gene_count": 12,
+      "voxel_ijk": [
+        30,
+        26,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        4.1999969482421875,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000827",
+      "synthetic_gene_count": 8,
+      "voxel_ijk": [
+        30,
+        26,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        4.1999969482421875,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000828",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        30,
+        26,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        4.1999969482421875,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000829",
+      "synthetic_gene_count": 12,
+      "voxel_ijk": [
+        30,
+        26,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        4.1999969482421875,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000834",
+      "synthetic_gene_count": 13,
+      "voxel_ijk": [
+        30,
+        30,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        4.1999969482421875,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000835",
+      "synthetic_gene_count": 10,
+      "voxel_ijk": [
+        30,
+        30,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        4.1999969482421875,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000886",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        34,
+        22,
+        34
+      ],
+      "world_ras_mm": [
+        123.0999984741211,
+        0.1999969482421875,
+        -4.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000890",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        34,
+        26,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        0.1999969482421875,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000891",
+      "synthetic_gene_count": 6,
+      "voxel_ijk": [
+        34,
+        26,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        0.1999969482421875,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000892",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        34,
+        26,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        0.1999969482421875,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000898",
+      "synthetic_gene_count": 4,
+      "voxel_ijk": [
+        34,
+        30,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        0.1999969482421875,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000899",
+      "synthetic_gene_count": 7,
+      "voxel_ijk": [
+        34,
+        30,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        0.1999969482421875,
+        3.78125
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000945",
+      "synthetic_gene_count": 13,
+      "voxel_ijk": [
+        38,
+        26,
+        22
+      ],
+      "world_ras_mm": [
+        111.0999984741211,
+        -3.8000030517578125,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000946",
+      "synthetic_gene_count": 6,
+      "voxel_ijk": [
+        38,
+        26,
+        26
+      ],
+      "world_ras_mm": [
+        115.0999984741211,
+        -3.8000030517578125,
+        -0.21875
+      ]
+    },
+    {
+      "observed": false,
+      "origin": "synthetic",
+      "spot_id": "synthetic-spot-000947",
+      "synthetic_gene_count": 11,
+      "voxel_ijk": [
+        38,
+        26,
+        30
+      ],
+      "world_ras_mm": [
+        119.0999984741211,
+        -3.8000030517578125,
+        -0.21875
+      ]
+    }
+  ],
+  "measured_patient_protein": false,
+  "patient_genotype_verified": false,
+  "protein_abundance": null,
+  "protein_presence": "inferred_from_synthetic_rna",
+  "schema_version": "talos.protein-function-evidence.v1",
+  "selected_spots": 84,
+  "selection": "synthetic_tumour_fraction_at_least_0.5_and_positive_synthetic_gene_count",
+  "source_mask_sha256": "752f3da7f63475c192902f2feb848a569378b49de2287ee2da323f3cfd209a71",
+  "source_mri_sha256": "f841957a576f271ffa78043acfe42ec6a4d2d404f9d2fd8ee73719e717d8aff4",
+  "st_artifact_sha256": "dd167d0cf780630ddb812de7304b20105c669a19592252a77d481331c7f333b8",
+  "st_reimport_verified": true,
+  "structure_job_ids": [
+    "0bab4e98f16890d9d7e56494",
+    "36d5340d6c4e2c12896d9bf7",
+    "8aaacc2b03e5d8d7520d3e06"
+  ],
+  "structure_selection": "all_eligible_candidates_no_biological_winner",
+  "tissue_effect": null,
+  "unknown_arrows": [
+    "structure_to_molecular_function",
+    "molecular_function_to_cell_rate",
+    "cell_rate_to_validated_tissue_state"
+  ]
+}

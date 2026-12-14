@@ -1,0 +1,31 @@
+{
+  "activity_abundance_nonidentifiability": "matching_product_can_give_same_rate_and_tissue_output",
+  "baseline_final_viable_associations": {
+    "surrounding_tissue": {
+      "abundance": 0.3460330417596761,
+      "activity": 0.35968177507219384,
+      "cell_context": 0.11130435456713808
+    },
+    "synthetic_tumour_region": {
+      "abundance": 0.3439313190767329,
+      "activity": 0.35505624711671496,
+      "cell_context": 0.11079316970083647
+    }
+  },
+  "causal_sobol_claim": false,
+  "clinical_release": false,
+  "independent_resampling_performed": false,
+  "method": "weighted_association_under_authored_joint_scenario",
+  "model_form_final_viable_means": {
+    "multiplicative_v1": {
+      "surrounding_tissue": 0.23250887871274584,
+      "synthetic_tumour_region": 0.08544693723999701
+    },
+    "saturating_v1": {
+      "surrounding_tissue": 0.13344029590820594,
+      "synthetic_tumour_region": 0.07222049352628812
+    }
+  },
+  "paired_common_random_numbers_add_biological_evidence": false,
+  "schema_version": "talos.protein-tissue-bridge.v1"
+}
