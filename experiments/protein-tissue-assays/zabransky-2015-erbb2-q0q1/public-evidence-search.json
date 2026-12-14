@@ -1,0 +1,43 @@
+{
+  "schema_version": "talos.q2.public-evidence-search.v1",
+  "search_date": "2026-12-14",
+  "scope": "Public-source discovery only for exact MCF-10A ERBB2 V777L/control raw molecular measurements, clone identity, and replicate linkage needed before Q2",
+  "queries": [
+    "Zabransky 2015 HER2 V777L MCF-10A raw replicate data pY1248 total HER2 proliferation counts repository",
+    "PMC4653184 supplementary raw data clone sequences V777L MCF10A Targeted WT",
+    "Zabransky V777L dataset raw data",
+    "HER2 missense mutations have distinct effects data repository supplement table raw counts",
+    "MCF-10A V777L raw immunoblot proliferation data"
+  ],
+  "sources_returned_and_inspected": [
+    {
+      "label": "PubMed primary record",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26508629/",
+      "assessment": "Publication abstract, methods, figures, and summary results; no raw replicate observation package returned."
+    },
+    {
+      "label": "PMC primary article and associated data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4653184/",
+      "assessment": "Associated Data lists the supplement PDF and two AVI videos. It does not list a raw replicate table, uncropped blot package, complete clone haplotype, or sister-well linkage file."
+    },
+    {
+      "label": "Hanker et al. 2021 related HER2/HER3 study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355076/",
+      "assessment": "Uses related modified cell lines in a different experimental context; does not supply the required matched MCF-10A V777L raw Q2 package."
+    },
+    {
+      "label": "Sudhan et al. 2020 related resistance study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7301608/",
+      "assessment": "Related MCF7 knock-in resistance context, not the required untreated matched MCF-10A molecular/replicate package."
+    }
+  ],
+  "qualifying_public_raw_package_found": false,
+  "assessment": "No qualifying public raw package was identified in these searches. This is not proof that no private or unindexed package exists.",
+  "evidence_gap_closed": false,
+  "new_files_downloaded": 0,
+  "figure_digitization_performed": false,
+  "restricted_data_accessed": false,
+  "author_or_rights_holder_contact_performed": false,
+  "q2_started": false,
+  "clinical_release": false
+}

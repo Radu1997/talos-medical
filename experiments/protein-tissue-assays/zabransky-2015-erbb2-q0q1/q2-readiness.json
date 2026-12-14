@@ -1,0 +1,117 @@
+{
+  "ISPY1_transfer": "prohibited",
+  "blocker_count": 6,
+  "blockers": [
+    {
+      "code": "completed_acquisition_receipt_missing",
+      "evidence_references": [
+        "acquisition-receipt-template.json"
+      ],
+      "message": "No completed acquisition receipt was supplied for Q2 preflight.",
+      "required_action": "Supply a completed, hash-bound acquisition receipt in a new release directory."
+    },
+    {
+      "code": "intended_use_rights_unresolved",
+      "evidence_references": [
+        "rights-receipt.json:overall_status",
+        "rights-receipt.json:article_and_supplement"
+      ],
+      "message": "Derivative-model/training permission is unresolved and fails closed.",
+      "required_action": "Obtain explicit storage, processing, and derivative-model/training permission for every acquired artifact class, or supply separately rights-cleared primary evidence."
+    },
+    {
+      "code": "exact_clone_identity_unresolved",
+      "evidence_references": [
+        "variant-context-ledger.json:reference_and_variant_identity.complete_assayed_clone_identity",
+        "variant-context-ledger.json:engineering_and_authentication"
+      ],
+      "message": "Complete assayed clone haplotypes and exact clone-to-assay mapping are unavailable.",
+      "required_action": "Supply complete target/control sequence and haplotype records, phasing/zygosity, background edits, authentication, mycoplasma results, and exact clone-to-assay mapping."
+    },
+    {
+      "code": "preferred_context_not_exact",
+      "evidence_references": [
+        "variant-context-ledger.json:preferred_context"
+      ],
+      "message": "The preferred endogenous MCF-10A V777L/control context is only partially resolved.",
+      "required_action": "Resolve the exact target and matched targeted-WT control contexts without substituting overexpression, double-knock-in, MCF7, or treated arms."
+    },
+    {
+      "code": "raw_molecular_replicates_unavailable",
+      "evidence_references": [
+        "variant-context-ledger.json:preferred_context.molecular_endpoint",
+        "rights-receipt.json:numeric_observation_files"
+      ],
+      "message": "Raw replicate pY1248 and total-HER2 measurements are unavailable.",
+      "required_action": "Supply uncropped images, complete lane maps, raw densitometry numerator/denominator, loading control, antibody lots, exposure/saturation metadata, controls, replicate identities, and uncertainty."
+    },
+    {
+      "code": "sister_well_linkage_unresolved",
+      "evidence_references": [
+        "variant-context-ledger.json:preferred_context.sister_well_linkage",
+        "variant-context-ledger.json:preferred_context.same_context_linkage"
+      ],
+      "message": "Nominal cell-line and condition agreement does not establish molecular-to-cellular sister-well linkage.",
+      "required_action": "Supply batch, clone, culture, plate, well, sister-well, technical-replicate, randomized-layout, and actual-time linkage records."
+    }
+  ],
+  "clinical_release": false,
+  "eligible_for_activity_fit": false,
+  "eligible_for_cell_rate_fit": false,
+  "generated_at": "2026-12-14T15:21:58.937318+00:00",
+  "input_metadata_files_unchanged": true,
+  "next_step": "Provide the missing real acquisition evidence and explicit rights, or authorize a documented evidence/rights request. Do not start Q2 from summaries, figures, synthetic fixtures, or imputed values.",
+  "observation_contents_parsed": false,
+  "patient_genotype_verified": false,
+  "public_evidence_search": {
+    "assessment": "No qualifying public raw package was identified in these searches. This is not proof that no private or unindexed package exists.",
+    "author_or_rights_holder_contact_performed": false,
+    "clinical_release": false,
+    "evidence_gap_closed": false,
+    "figure_digitization_performed": false,
+    "new_files_downloaded": 0,
+    "q2_started": false,
+    "qualifying_public_raw_package_found": false,
+    "queries": [
+      "Zabransky 2015 HER2 V777L MCF-10A raw replicate data pY1248 total HER2 proliferation counts repository",
+      "PMC4653184 supplementary raw data clone sequences V777L MCF10A Targeted WT",
+      "Zabransky V777L dataset raw data",
+      "HER2 missense mutations have distinct effects data repository supplement table raw counts",
+      "MCF-10A V777L raw immunoblot proliferation data"
+    ],
+    "restricted_data_accessed": false,
+    "schema_version": "talos.q2.public-evidence-search.v1",
+    "scope": "Public-source discovery only for exact MCF-10A ERBB2 V777L/control raw molecular measurements, clone identity, and replicate linkage needed before Q2",
+    "search_date": "2026-12-14",
+    "sources_returned_and_inspected": [
+      {
+        "assessment": "Publication abstract, methods, figures, and summary results; no raw replicate observation package returned.",
+        "label": "PubMed primary record",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26508629/"
+      },
+      {
+        "assessment": "Associated Data lists the supplement PDF and two AVI videos. It does not list a raw replicate table, uncropped blot package, complete clone haplotype, or sister-well linkage file.",
+        "label": "PMC primary article and associated data",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4653184/"
+      },
+      {
+        "assessment": "Uses related modified cell lines in a different experimental context; does not supply the required matched MCF-10A V777L raw Q2 package.",
+        "label": "Hanker et al. 2021 related HER2/HER3 study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355076/"
+      },
+      {
+        "assessment": "Related MCF7 knock-in resistance context, not the required untreated matched MCF-10A molecular/replicate package.",
+        "label": "Sudhan et al. 2020 related resistance study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7301608/"
+      }
+    ]
+  },
+  "q2_started": false,
+  "q3_started": false,
+  "readiness_meaning": "Eligible for a separately authorized Q2 measurement-qualification step only; not Q2 completion, fitting permission, biological validation, or clinical release.",
+  "ready_for_q2": false,
+  "receipt_validation": null,
+  "schema_version": "talos.q2.readiness-preflight.v1",
+  "scientific_qualification": "unqualified",
+  "status": "blocked"
+}
