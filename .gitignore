@@ -93,6 +93,10 @@ tests/*
 !tests/test_protein_tissue_bridge.py
 !tests/test_protein_tissue_uncertainty.py
 !tests/test_protein_tissue_view.py
+!tests/protein_assay_fixtures.py
+!tests/test_phosphorylation_contract.py
+!tests/test_phosphorylation_measurement.py
+!tests/test_qualify_erbb2_phosphorylation.py
 
 # Assay metadata, code, reports, and acquisition contracts.
 !experiments/
