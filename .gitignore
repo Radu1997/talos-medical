@@ -97,6 +97,7 @@ tests/*
 !tests/test_phosphorylation_contract.py
 !tests/test_phosphorylation_measurement.py
 !tests/test_qualify_erbb2_phosphorylation.py
+!tests/test_spatial_protein_claim_registry.py
 
 # Assay metadata, code, reports, and acquisition contracts.
 !experiments/
