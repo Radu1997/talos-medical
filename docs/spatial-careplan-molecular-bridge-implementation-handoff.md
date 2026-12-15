@@ -19,11 +19,12 @@ Nested package repository:
 | `integrations/patient_molecular_evidence.py` | Offline Boltz, AlphaGenome, and CellGemma content validators | `43d8f9db325691eff0a93160fcfaa1173a5d0e32ba57f23c3c66926a0e1c6f0b` |
 | `workflows/patient_spatial_evidence.py` | FHIR/case resolver, deterministic report composition, baseline-isolation enforcement | `2637454554e0f8f9bd38f5b93314cd6dc0b1e2be7ab2c1cbb3d8ccd7ae67eb1b` |
 | `docs/spatial-careplan-molecular-bridge-handoff.md` | Unmodified design source supplied for this implementation | `290d8d0146b04e93085b159db029f10c224e096b6070f9968ad75e5cfd90fb7c` |
-| `docs/spatial-careplan-molecular-bridge-implementation-handoff.md` | This implementation record | New file |
+| `docs/spatial-molecular-measured-evaluation-protocol.md` | Protocol-only P2 endpoint, split, controls, ablation, domain-shift, and calibration design | `1715b740f1e4b5ca32ed1bde815a36570522cdae408ecaed1eae5b0cfab828e3` |
+| `docs/spatial-careplan-molecular-bridge-implementation-handoff.md` | This implementation and completion record | Updated completion record |
 
 Outer artifact repository:
 
-- `tests/test_patient_spatial_molecular_evidence.py`: PC-01–PC-20, SHA-256 `e4b7642aff665ec7b69c8e801227a523a90d8b44d9cdf804c051a90ecda3e08c`.
+- `tests/test_patient_spatial_molecular_evidence.py`: PC-01–PC-20 plus matched-patient and CLI end-to-end checks, SHA-256 `cfe7b7ad67c0b8aa9bf4803aef2787dd18ac4a5e486ecafde62c55bd991df8be`.
 - `.gitignore`: allowlists only that additional focused test; no assay payloads or broad artifact inclusion.
 
 Contract versions:
@@ -74,24 +75,38 @@ The report contains the bounded accession summary, unavailable deleted payloads,
 
 ## Acceptance and regression evidence
 
-All PC-01 through PC-20 scenarios are implemented in the new outer test module. This includes an actual mocked `plan_patient` run with the real sanitized SPA119 ledger, a valid shadow attachment, a byte-tampered attachment, and complete baseline-result comparisons.
+All PC-01 through PC-20 scenarios are implemented in the new outer test module. This includes actual mocked `plan_patient` runs with the real sanitized SPA119 ledger, valid and byte-tampered attachments, a second mock patient with a matched synthetic specimen and CellGemma engineering receipt, and complete baseline-result comparisons. The matched-specimen report is explicitly an engineering fixture with no observed patient response. A separate CLI test verifies hash-argument plumbing and `workflows.json` sidecar persistence.
+
+The final audit also exercises ligand/context changes, binding-probability endpoint substitution, wrong REF/ALT identity, decoder/baseline identity changes, shared assay controls across splits, and explicit out-of-support null serialization. The 22 focused tests pass, including all 20 required PC scenarios and the two additional end-to-end checks.
 
 Final command, run from the outer repository:
 
 ```bash
-".venv/Scripts/python.exe" -m pytest -q -p no:cacheprovider "tests/test_patient_spatial_molecular_evidence.py" "tests/test_hest_spa119_receipt_gate.py" "tests/test_spatial_protein_claim_registry.py" "tests/test_spatial_mri_readiness.py" "tests/test_spatial_proteome.py" "tests/test_spatial_alphagenome_contract.py" "tests/test_cellgemma_feature_comparison.py" "tests/test_candidate_cellgemma_receipts.py"
+".venv/Scripts/python.exe" -m pytest -q -p no:cacheprovider "tests/test_patient_spatial_molecular_evidence.py" "tests/test_hest_spa119_receipt_gate.py" "tests/test_spatial_protein_claim_registry.py" "tests/test_spatial_mri_readiness.py" "tests/test_spatial_proteome.py" "tests/test_spatial_alphagenome_contract.py" "tests/test_patient_pipeline.py" tests/test_*cellgemma*.py
 ```
 
 Observed result:
 
 ```text
-75 passed in 4.84s
+83 passed in 7.76s
 ```
 
-The 20 new tests plus the existing SPA119, spatial registry/readiness, proteome, AlphaGenome, and CellGemma regressions passed. These are software and receipt-integrity results, not biological validation or clinical utility evidence.
+The 22 focused tests plus the existing SPA119, spatial registry/readiness, proteome, AlphaGenome, patient-pipeline, and CellGemma regressions passed. These are software and receipt-integrity results, not biological validation or clinical utility evidence.
+
+## Handoff completion audit
+
+| Handoff work package | Completion evidence |
+|---|---|
+| P0 identity/contracts | Versioned schema, externally anchored byte/canonical hashes, lineage DAG, scoped permissions, exact case/time joins, and SPA119 reference projection are implemented and tested. |
+| P0 bridge owners | Existing Boltz/AlphaGenome validators are wrapped and a content-backed CellGemma validator independently checks receipt identity, termination, perturbation, gene support, and decoder arithmetic. No network/GPU/model fitting path was added. |
+| P1 workflow owner | Deterministic sidecar composition, FHIR specimen resolution, post-finalization attachment, invalid-manifest isolation, CLI plumbing, and full-result invariance are implemented and tested. |
+| P1 validation owner | PC-01–PC-20, reference and matched mock workflows, CLI persistence, invalid fixtures, permission/cache regressions, and existing receipt suites pass. |
+| P2 research owner | `spatial-molecular-measured-evaluation-protocol.md` freezes the conditional endpoint, donor/batch/external splits, negative controls, teacher ablations, domain-shift analysis, calibration, and stopping rules. Execution remains blocked. |
+| Suggested first milestone | SPA119 reference-only and matched synthetic engineering workflows both return unchanged CarePlans with informative, separately typed research reports. |
+| Completion delivery | Both repository file sets, hashes, contract versions, tests, privacy/egress boundaries, invariance evidence, blockers, and the design's official source references are recorded. Unrelated documents remain untouched. |
 
 ## Repository boundaries and next decision
 
 The nested package repository contains unrelated pre-existing modifications/untracked documents, including the Q2 handoff and class-reference/data-flow material. They are not implementation inputs and must not be staged or overwritten. The outer repository remains limited to focused tests and sanitized receipts; dense assay data must remain excluded.
 
-The next engineering decision is whether this exact shadow contract is suitable for review and integration with other patient fixtures. The next scientific decision remains unchanged: without new admissible publisher units/normalization, independent registration, donor-level evaluation design, and operation-specific evidence, make **no scientific state change**. Passing PC-01–PC-20 does not open any of those scientific gates.
+The handoff's offline engineering goals and PC-01–PC-20 acceptance decision are complete. The next scientific decision remains unchanged: without new admissible publisher units/normalization, independent registration, donor-level evaluation design, and operation-specific evidence, make **no scientific state change**. Passing the engineering gates does not open any scientific gate or authorize the protocol's execution.
