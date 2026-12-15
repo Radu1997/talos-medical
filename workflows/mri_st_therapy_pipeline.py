@@ -201,6 +201,8 @@ def run(mri_path, mask_path, spatial_path, labs=None, patient_id=None, labs_sour
         "labs_source": labs_source,
         "research_therapy_hypothesis": research_candidate,
         "therapy_recommendation": None,
+        "recommendation_status": "abstain",
+        "recommendation_reason": "measured binding and toxicity validation are required",
         "abstain": True,
         "blockers": blockers,
         "note": ("The top research candidate is a hypothesis. No clinical therapy "
