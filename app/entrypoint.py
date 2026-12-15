@@ -15,6 +15,8 @@ import re
 from onkorag.agent.core import strip_labels
 from onkorag.core.config import Config
 from onkorag.data.synthetic import load_dataset
+from onkorag.data.spatial_mri.contract import ContractError
+from onkorag.data.spatial_mri.patient_evidence import load_json_receipt, validate_manifest
 from onkorag.evaluation.experiment import build_experiment, uncertainty_report
 from onkorag.fhir.parser import parse_bundle
 from onkorag.fhir.mtb_careplan_contract import make_envelope
@@ -25,6 +27,9 @@ from onkorag.clinical.patient_state import build_patient_state
 from onkorag.clinical.eligibility import evaluate_and_rank
 from onkorag.research.studies import load_dsf_results
 from onkorag.clinical.estimability import build_estimability_report, report_text
+from onkorag.workflows.patient_spatial_evidence import (
+    attach_shadow_report, integration_error_report, resolve_case,
+)
 
 
 def validate_patient_bundle(bundle):
@@ -60,7 +65,8 @@ def validate_patient_bundle(bundle):
 
 def plan_patient(bundle, *, reference_dataset, config=None, config_path=None,
                  evidence_path=None, pubmed_path=None, mock=False, source_donor_id=None,
-                 audit_path=None, dsf_results_path=None, execution_journal_path=None):
+                 audit_path=None, dsf_results_path=None, execution_journal_path=None,
+                 molecular_evidence_manifest=None, molecular_evidence_sha256=None, molecular_mode="shadow"):
     """Return careplan_fhir, careplan_text, uncertainty and workflow research results.
 
 `bundle` can be a parsed dict or a JSON file path. The supplied patient is never
@@ -181,6 +187,22 @@ Live inference requires the configured private pseudonymisation environment key.
                                           "status": plan.status},
                             "conformal_uncertainty": uncertainty["heatmap"]}}
     result["workflows"]["dosing_and_survival_requirements"] = build_estimability_report(bundle, decision_date=patient_state["decision_date"])
+    if molecular_evidence_manifest is not None:
+        try:
+            if molecular_mode != "shadow" or not molecular_evidence_sha256:
+                raise ContractError("invalid_molecular_evidence_configuration")
+            manifest_path = Path(molecular_evidence_manifest)
+            if manifest_path.stat().st_size > 1_000_000:
+                raise ContractError("molecular_manifest_too_large")
+            molecular = load_json_receipt(manifest_path.parent, manifest_path.name, molecular_evidence_sha256)
+            # The CLI hash anchors the exact bytes; the internal canonical root is
+            # then verified separately, so file formatting cannot change identity.
+            canonical_root = molecular.get("manifest_sha256")
+            molecular = validate_manifest(molecular, expected_manifest_sha256=canonical_root)
+            case = resolve_case(bundle, molecular, patient_state["decision_date"])
+            attach_shadow_report(result, molecular, case, expected_manifest_sha256=canonical_root)
+        except (ContractError, OSError, ValueError, json.JSONDecodeError) as error:
+            result["workflows"]["spatial_molecular_research"] = integration_error_report(error)
     if journal:
         result["execution_trace"] = {"run_id": run_id, "evaluation": journal.evaluate(run_id)}
     json.dumps(result, allow_nan=False)  # enforce a portable JSON result, including small-calibration cases
@@ -194,6 +216,8 @@ def add_arguments(parser):
     parser.add_argument("--pubmed", help="Frozen PubMed XML snapshot")
     parser.add_argument("--evidence", help="Curated evidence JSONL")
     parser.add_argument("--dsf-results", help="Reviewed DSF study result JSONL to cite as population-level evidence")
+    parser.add_argument("--molecular-evidence-manifest", help="Bounded offline spatial/molecular shadow manifest")
+    parser.add_argument("--molecular-evidence-sha256", help="Externally anchored SHA-256 of the complete manifest bytes")
     parser.add_argument("--source-donor-id", help="Original donor ID for reference-data overlap checks")
     parser.add_argument("--mock", action="store_true", help="Offline test; no provider calls")
     parser.add_argument("--harness-db", help="Private SQLite run database; contains sensitive care-plan results")
@@ -214,7 +238,9 @@ def run_args(args):
         return plan_patient(bundle, reference_dataset=args.dataset, config_path=args.config,
             pubmed_path=args.pubmed, evidence_path=args.evidence, mock=args.mock,
             source_donor_id=args.source_donor_id, audit_path=output / "audit.jsonl" if output else None,
-            dsf_results_path=args.dsf_results, execution_journal_path=args.harness_db)
+            dsf_results_path=args.dsf_results, execution_journal_path=args.harness_db,
+            molecular_evidence_manifest=args.molecular_evidence_manifest,
+            molecular_evidence_sha256=args.molecular_evidence_sha256)
     if args.harness_db:
         from onkorag.research.careplan_harness import CareplanHarness
         if not args.harness_run_id:
@@ -227,10 +253,11 @@ def run_args(args):
         files = sorted(p for p in dataset.rglob("*") if p.is_file())
         source = Path(__file__).resolve().parents[1]
         files.extend(sorted(p for p in source.rglob("*.py") if p.is_file()))
-        for path in (args.config, args.pubmed, args.evidence, args.dsf_results):
+        for path in (args.config, args.pubmed, args.evidence, args.dsf_results, args.molecular_evidence_manifest):
             if path: files.append(Path(path).resolve())
         inputs = {"bundle": bundle, "dataset": str(dataset), "files": [(str(p),file_sha256(p)) for p in files],
-                  "mock": args.mock, "source_donor_id": args.source_donor_id}
+                  "mock": args.mock, "source_donor_id": args.source_donor_id,
+                  "molecular_evidence_sha256": args.molecular_evidence_sha256}
         if args.harness_retry:
             harness.release_for_retry(args.harness_run_id, inputs, acknowledge_unknown_external_outcome=True)
         job = harness.run(inputs, execute_plan, run_id=args.harness_run_id)
