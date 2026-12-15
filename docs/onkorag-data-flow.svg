@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1160" viewBox="0 0 1440 1160">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+<rect width="1440" height="1160" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="52" y="60" font-size="34" font-weight="700" fill="#0f172a">OnkoRAG · how data moves through the system</text>
+<text x="52" y="96" font-size="18" fill="#475569">Three related workflows — not one automatically connected prediction pipeline</text>
+<rect x="48" y="130" width="440" height="850" rx="18" fill="white" stroke="#cbd5e1"/>
+<text x="70" y="171" font-size="19" font-weight="700" fill="#0f766e">PATIENT / CAREPLAN</text>
+<rect x="64" y="200" width="408" height="98" rx="10" fill="#0f766e" fill-opacity="0.07" stroke="#0f766e"/>
+<text x="80" y="235" font-size="19" font-weight="600" fill="#0f172a">Patient FHIR bundle</text>
+<text x="80" y="265" font-size="15" fill="#334155">Diagnosis, findings, specimens</text>
+<path d="M268,298 L268,320" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="64" y="326" width="408" height="98" rx="10" fill="#0f766e" fill-opacity="0.07" stroke="#0f766e"/>
+<text x="80" y="361" font-size="19" font-weight="600" fill="#0f172a">Validate + protect identity</text>
+<text x="80" y="391" font-size="15" fill="#334155">Strip labels; pseudonymize; check donor overlap</text>
+<path d="M268,424 L268,446" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="64" y="452" width="408" height="98" rx="10" fill="#0f766e" fill-opacity="0.07" stroke="#0f766e"/>
+<text x="80" y="487" font-size="19" font-weight="600" fill="#0f172a">Calibrated research model</text>
+<text x="80" y="517" font-size="15" fill="#334155">Explicit reference train / calibration partitions</text>
+<path d="M268,550 L268,572" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="64" y="578" width="408" height="98" rx="10" fill="#0f766e" fill-opacity="0.07" stroke="#0f766e"/>
+<text x="80" y="613" font-size="19" font-weight="600" fill="#0f172a">Evidence-backed agent</text>
+<text x="80" y="643" font-size="15" fill="#334155">Candidate set → retrieval → claim filtering</text>
+<path d="M268,676 L268,698" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="64" y="704" width="408" height="98" rx="10" fill="#0f766e" fill-opacity="0.07" stroke="#0f766e"/>
+<text x="80" y="739" font-size="19" font-weight="600" fill="#0f172a">Eligibility + uncertainty</text>
+<text x="80" y="769" font-size="15" fill="#334155">Rank supported options or defer</text>
+<path d="M268,802 L268,824" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="64" y="830" width="408" height="98" rx="10" fill="#0f766e" fill-opacity="0.07" stroke="#0f766e"/>
+<text x="80" y="865" font-size="19" font-weight="600" fill="#0f172a">Draft research output</text>
+<text x="80" y="895" font-size="15" fill="#334155">FHIR CarePlan, text, uncertainty, audit</text>
+<rect x="512" y="130" width="440" height="850" rx="18" fill="white" stroke="#cbd5e1"/>
+<text x="534" y="171" font-size="19" font-weight="700" fill="#4338ca">COHORT / RESEARCH</text>
+<rect x="528" y="200" width="408" height="98" rx="10" fill="#4338ca" fill-opacity="0.07" stroke="#4338ca"/>
+<text x="544" y="235" font-size="19" font-weight="600" fill="#0f172a">Versioned cohort job</text>
+<text x="544" y="265" font-size="15" fill="#334155">Study, specimen IDs, existing run or recipe</text>
+<path d="M732,298 L732,320" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="326" width="408" height="98" rx="10" fill="#4338ca" fill-opacity="0.07" stroke="#4338ca"/>
+<text x="544" y="361" font-size="19" font-weight="600" fill="#0f172a">Bridge worker + artifact checks</text>
+<text x="544" y="391" font-size="15" fill="#334155">Resolve inputs; verify hashes; resume stages</text>
+<path d="M732,424 L732,446" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="452" width="408" height="98" rx="10" fill="#4338ca" fill-opacity="0.07" stroke="#4338ca"/>
+<text x="544" y="487" font-size="19" font-weight="600" fill="#0f172a">Renderer / reconstruction</text>
+<text x="544" y="517" font-size="15" fill="#334155">Volume → specimen-linked region descriptors</text>
+<path d="M732,550 L732,572" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="578" width="408" height="98" rx="10" fill="#4338ca" fill-opacity="0.07" stroke="#4338ca"/>
+<text x="544" y="613" font-size="19" font-weight="600" fill="#0f172a">Treatment evidence adapter</text>
+<text x="544" y="643" font-size="15" fill="#334155">Match endpoint, intervention, timing and source</text>
+<path d="M732,676 L732,698" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="704" width="408" height="98" rx="10" fill="#4338ca" fill-opacity="0.07" stroke="#4338ca"/>
+<text x="544" y="739" font-size="19" font-weight="600" fill="#0f172a">Research publication + retrieval</text>
+<text x="544" y="769" font-size="15" fill="#334155">Scoped documents, citations, study hypotheses</text>
+<path d="M732,802 L732,824" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="830" width="408" height="98" rx="10" fill="#4338ca" fill-opacity="0.07" stroke="#4338ca"/>
+<text x="544" y="865" font-size="19" font-weight="600" fill="#0f172a">Answers or evidence requests</text>
+<text x="544" y="895" font-size="15" fill="#334155">Experiment queue → independently acquired data</text>
+<rect x="976" y="130" width="440" height="850" rx="18" fill="white" stroke="#cbd5e1"/>
+<text x="998" y="171" font-size="19" font-weight="700" fill="#b45309">SPATIAL / PROTEIN RESEARCH</text>
+<rect x="992" y="200" width="408" height="98" rx="10" fill="#b45309" fill-opacity="0.07" stroke="#b45309"/>
+<text x="1008" y="235" font-size="19" font-weight="600" fill="#0f172a">MRI + mask / molecular sources</text>
+<text x="1008" y="265" font-size="15" fill="#334155">Real scans; sequence and assay provenance</text>
+<path d="M1196,298 L1196,320" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="992" y="326" width="408" height="98" rx="10" fill="#b45309" fill-opacity="0.07" stroke="#b45309"/>
+<text x="1008" y="361" font-size="19" font-weight="600" fill="#0f172a">Identity + geometry contracts</text>
+<text x="1008" y="391" font-size="15" fill="#334155">Coordinates, context, rights, source hashes</text>
+<path d="M1196,424 L1196,446" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="992" y="452" width="408" height="98" rx="10" fill="#b45309" fill-opacity="0.07" stroke="#b45309"/>
+<text x="1008" y="487" font-size="19" font-weight="600" fill="#0f172a">Separate experimental workflows</text>
+<text x="1008" y="517" font-size="15" fill="#334155">Synthetic ST | cached folds | Q2 assay QC</text>
+<path d="M1196,550 L1196,572" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="992" y="578" width="408" height="98" rx="10" fill="#b45309" fill-opacity="0.07" stroke="#b45309"/>
+<text x="1008" y="613" font-size="19" font-weight="600" fill="#0f172a">Scenario and measurement outputs</text>
+<text x="1008" y="643" font-size="15" fill="#334155">Simulated RNA / tissue ≠ real assay evidence</text>
+<path d="M1196,676 L1196,698" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="992" y="704" width="408" height="98" rx="10" fill="#b45309" fill-opacity="0.07" stroke="#b45309"/>
+<text x="1008" y="739" font-size="19" font-weight="600" fill="#0f172a">Independent qualification gates</text>
+<text x="1008" y="769" font-size="15" fill="#334155">Uncertainty, registration, measured holdouts</text>
+<path d="M1196,802 L1196,824" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="992" y="830" width="408" height="98" rx="10" fill="#b45309" fill-opacity="0.07" stroke="#b45309"/>
+<text x="1008" y="865" font-size="19" font-weight="600" fill="#0f172a">Maps + reports + explicit blockers</text>
+<text x="1008" y="895" font-size="15" fill="#334155">Current spatial example: synthetic RNA</text>
+<rect x="48" y="1005" width="1368" height="112" rx="14" fill="#0f172a"/>
+<text x="72" y="1040" font-size="20" font-weight="600" fill="white">Shared controls: identity · provenance · permissions · uncertainty · validation · reproducible artifacts</text>
+<text x="72" y="1073" font-size="17" fill="#cbd5e1">The development harness schedules work and records receipts. Missing evidence remains a blocker.</text>
+<text x="72" y="1098" font-size="16" fill="#cbd5e1">Research outputs and synthetic scenarios do not establish clinical benefit or patient-specific biological accuracy.</text>
+</g></svg>
