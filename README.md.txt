@@ -14,6 +14,41 @@ patient modelling. It combines:
 The repository deliberately separates **measured**, **model-generated**,
 **simulated** and **unavailable** evidence. Missing data is never silently
 imputed.
+
+## Spatial/protein evidence registry — 14 December 2026
+
+The read-only preparation adapter in `evaluation/spatial_protein_claims.py`
+verifies the active Q2 preparation report and ISPY1_1002 spatial manifest before
+emitting nine scientific claim records. It checks source bytes,
+output/configuration identity, assessment and dependency hashes, complete origin
+maps, unavailable-support masks, and patient/donor-separated evaluation designs.
+
+All nine current claims remain **`blocked`**, with **`clinical_release=false`**.
+The measured MRI and expert tumour annotation do not turn the synthetic spatial
+transcriptomics into an observed assay. The adapter has no scientific
+qualification or promotion operation; a valid evaluation design is not a
+biological result.
+
+Newly observed focused results:
+
+| Check | Result |
+|---|---:|
+| Registry acceptance tests | **17 passed** |
+| Combined spatial suite, including those 17 tests | **78 passed** |
+| Q2 phosphorylation regressions | **40 passed** |
+| Legacy readiness/acquisition tests | **14 passed** |
+
+These are focused software checks, not a new whole-repository test total or
+biological validation. Run the registry tests from the workspace root with:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_spatial_protein_claim_registry.py -q
+```
+
+See the [claim registry specification](docs/spatial-protein-claim-registry-spec.md)
+and [acceptance and blocker report](docs/spatial-protein-acceptance-report.md)
+for source identities, verification scope and remaining evidence requirements.
+
 ## Quick start
 ```powershell
 python -m venv .venv
