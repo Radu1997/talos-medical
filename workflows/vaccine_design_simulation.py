@@ -16,7 +16,6 @@ import math
 import os
 from pathlib import Path
 
-import gemmi
 import numpy as np
 
 from onkorag.workflows.candidate_cellgemma_bridge import integrate
@@ -75,6 +74,7 @@ def _variant_records():
 
 
 def _boltz_plddt(gene, position):
+    import gemmi
     rows = [row for row in json.loads(STRUCTURES.read_bytes())["structures"]
             if row.get("gene") == gene and row.get("cif")]
     if not rows:
