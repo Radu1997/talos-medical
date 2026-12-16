@@ -121,10 +121,10 @@ def select_neoantigens(alleles, max_peptides=10, max_ic50=500.0):
                 "mutation": variant["mutation"], "residue": variant["position"],
                 "peptide": peptide, "wild_type_peptide": wild, "start": start,
                 "hla": allele, "ic50_nM": float(mutant_ic50), "wild_type_ic50_nM": float(wild_ic50),
-                "alpha_rna_seq_quantile": variant["alpha_rna_seq"],
+                "alpha_rna_seq_signed_quantile": variant["alpha_rna_seq"],
                 "boltz": _boltz_plddt(variant["gene"], variant["position"]),
             })
-    rows.sort(key=lambda row: (row["ic50_nM"], -(row["alpha_rna_seq_quantile"] or 0)))
+    rows.sort(key=lambda row: (row["ic50_nM"], -abs(row["alpha_rna_seq_signed_quantile"] or 0)))
     selected, seen = [], set()
     for row in rows:
         if row["peptide"] in seen:
@@ -272,9 +272,13 @@ def build(scenario_id="VAX-00000"):
         },
         "alphagenome": {
             "source": "data/synthetic-dna-generation/variants/*/alphagenome.json",
-            "mean_rna_seq_quantile": float(np.mean([float(np.clip(row["alpha_rna_seq_quantile"], 0, 1)) for row in neoantigens
-                                                    if row["alpha_rna_seq_quantile"] is not None]))
+            "mean_abs_rna_seq_signed_quantile": float(np.mean([abs(row["alpha_rna_seq_signed_quantile"]) for row in neoantigens
+                                                               if row["alpha_rna_seq_signed_quantile"] is not None]))
             if neoantigens else None,
+            "mean_signed_rna_seq_signed_quantile": float(np.mean([row["alpha_rna_seq_signed_quantile"] for row in neoantigens
+                                                                 if row["alpha_rna_seq_signed_quantile"] is not None]))
+            if neoantigens else None,
+            "score_convention": "signed quantile score; sign indicates direction, absolute value used for prioritisation",
             "used_for": "regulatory prioritisation, not peptide immunogenicity",
         },
         "boltz": {
