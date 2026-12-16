@@ -237,11 +237,19 @@ def build(scenario_id="VAX-00000"):
         "hybrid": _simulate(scenario, vaccine_fitness, 13.0, 14.0, 28.0),
         "analog_only": _simulate(scenario, vaccine_fitness, 13.0, None, None),
         "vaccine_only": _simulate(scenario, vaccine_fitness, None, 14.0, 28.0),
+        "untreated": _simulate(scenario, vaccine_fitness, None, None, None),
     }
     summary = {name: {"day84_cm3": next((x["volume_cm3"] for x in rows if x["day"] == 84), None),
                       "day150_cm3": next((x["volume_cm3"] for x in rows if x["day"] == 150), None),
                       "nadir_cm3": min(x["volume_cm3"] for x in rows)}
                for name, rows in arms.items()}
+    # Descriptive multiplicative interaction at day 84; not a formal synergy test.
+    expected = (summary["analog_only"]["day84_cm3"] * summary["vaccine_only"]["day84_cm3"]
+                / summary["untreated"]["day84_cm3"])
+    interaction = {"day84_expected_multiplicative_cm3": expected,
+                   "day84_observed_hybrid_cm3": summary["hybrid"]["day84_cm3"],
+                   "observed_over_expected": summary["hybrid"]["day84_cm3"] / expected,
+                   "interpretation": "ratio <1 is greater than multiplicative; descriptive only"}
     return {
         "clinical_release": False,
         "status": "research_only",
@@ -289,6 +297,7 @@ def build(scenario_id="VAX-00000"):
         "simulation": {
             "arms": arms,
             "summary": summary,
+            "interaction": interaction,
             "assumptions": [
                 "tumour growth is exponential with the scenario growth rate",
                 "analog effect is proportional to safe-dose target occupancy",
