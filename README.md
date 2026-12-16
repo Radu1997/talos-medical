@@ -49,6 +49,49 @@ See the [claim registry specification](docs/spatial-protein-claim-registry-spec.
 and [acceptance and blocker report](docs/spatial-protein-acceptance-report.md)
 for source identities, verification scope and remaining evidence requirements.
 
+## Hybrid modified-candidate + mRNA vaccine model — 17 December 2026
+
+The research pipeline now includes a hybrid vaccine branch:
+
+- 1,000 synthetic scenarios (`experiments/hybrid-vaccine-scenarios/`) split into
+  600 hybrid, 200 vaccine-only, 150 analog-only and 50 no-viable cases with
+  constraint checks.
+- Patient-specific MHC-I neoantigen selection with `mhcflurry`; mutant/wild-type
+  binding ratio and AlphaGenome regulatory scores are recorded.
+- Boltz canonical-structure pLDDT is reported at mutation residues and used as
+  a target-engagement factor; no mutant structure or affinity claim is made.
+- Cached CellGemma analog receipts provide an analog-response factor.
+- An in-silico mRNA construct includes a tPA signal peptide, 9-mer epitopes,
+  AAY linkers, a PADRE MHC-II helper and human-preferred codons.
+- The reduced-order simulation now includes:
+  - subclonal antigen-loss and B2M/HLA-loss escape;
+  - Treg/MDSC suppression, T-cell exhaustion and checkpoint-blockade arms;
+  - vaccine manufacturing delay (28 days) and LNP biodistribution;
+  - MHC-II/CD4 help through a synthetic PADRE helper;
+  - untreated, analog-only, vaccine-only, hybrid, hybrid-no-delay and
+    checkpoint arms.
+- Calibration is explicit: the measured parent lapatinib hERG label supports
+  toxicity plausibility, but there is no matching measured analog potency,
+  vaccine immunogenicity or patient response data. The model is marked
+  `partial_parent_hERG_support` and is not fully calibrated.
+- Global sensitivity analysis (`experiments/vaccine-sensitivity/`) and an
+  external-validation audit (`experiments/vaccine-external-validation/`) are
+  included. External validation is partial: only toxicity endpoints have
+  held-out test metrics; the hybrid vaccine model itself is blocked.
+- All outputs remain `clinical_release: false`; no clinical recommendation is
+  issued.
+
+Commands (from the workspace root):
+
+```powershell
+$env:PYTHONPATH = "src"
+$env:MHCFLURRY_DATA_DIR = "$PWD\.mhcflurry-data"
+.\.venv\Scripts\python.exe -B -m onkorag.workflows.hybrid_vaccine_scenarios
+.\.venv\Scripts\python.exe -B scripts\run_vaccine_design.py
+.\.venv\Scripts\python.exe -B scripts\run_vaccine_sensitivity.py
+.\.venv\Scripts\python.exe -B scripts\run_vaccine_external_validation.py
+```
+
 ## Quick start
 ```powershell
 python -m venv .venv
