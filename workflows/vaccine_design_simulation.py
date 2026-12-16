@@ -11,6 +11,7 @@ presented as experimentally validated.
 """
 from __future__ import annotations
 
+import csv
 import json
 import math
 import os
@@ -29,6 +30,10 @@ RECEIPTS = ROOT / "experiments/cellgemma-target-analogs"
 PARENTS = ROOT / "data/targets/target_candidate_parents.json"
 COHORT = ROOT / "experiments/synthetic-patient-cohort-1000"
 CELLGEMMA_REFERENCE = ROOT / "experiments/composite-molecular-trajectories/e4b-hs578t-matched-1024-receipt.json"
+ISPY2_PREDICTIONS = ROOT / "experiments/ispy2-trajectory-interactions/clinical/predictions.json"
+CELLULAR_IC50 = ROOT / "data/covalent-pipeline/cellular-ic50.json"
+HERG_TABLE = ROOT / "data/toxicity/herg.tab"
+TOXICITY_CALIBRATION = ROOT / "experiments/toxicity-calibration-20261128/summary.json"
 
 
 def _scenario(scenario_id):
@@ -189,12 +194,88 @@ def cellgemma_candidate(target):
     return rows[0] if rows else {"status": "no_receipt"}
 
 
-def _simulate(scenario, vaccine_fitness, analog_days, prime_day, boost_day):
+def _alpha_antigen_factor(neoantigens):
+    if not neoantigens:
+        return 1.0
+    values = [float(np.clip(1.0 + 0.35 * row["alpha_rna_seq_signed_quantile"], 0.5, 1.5))
+              for row in neoantigens if row["alpha_rna_seq_signed_quantile"] is not None]
+    return float(np.mean(values)) if values else 1.0
+
+
+def _boltz_target_engagement_factor(structure):
+    if not structure:
+        return 1.0
+    return float(np.clip(float(structure.get("mean_plddt") or 0.0) / 70.0, 0.5, 1.3))
+
+
+def _cellgemma_factor(candidate):
+    if not candidate or candidate.get("cellgemma_status") != "available":
+        return 1.0
+    return float(np.clip(0.5 + float(candidate.get("cellgemma_similarity") or 0.0), 0.5, 1.5))
+
+
+def calibration_audit():
+    reference = {}
+    try:
+        records = json.loads(ISPY2_PREDICTIONS.read_text())["records"]
+        by_patient = {}
+        for record in records:
+            by_patient.setdefault(record["patient"], {})[record["time"]] = record["measured"]
+        ratios = [rows[3.0] / rows[1.0] for rows in by_patient.values()
+                  if rows.get(1.0) and rows.get(3.0) and rows[1.0] > 0]
+        ratios.sort()
+        reference["ispy2_measured_ftv"] = {
+            "n_patients": len(ratios),
+            "median_visit3_over_visit1": ratios[len(ratios) // 2] if ratios else None,
+            "pcr_proxy_fraction_below_0.1": (sum(value < 0.1 for value in ratios) / len(ratios)) if ratios else None,
+            "note": "measured neoadjuvant FTV; different regimen and population from VAX-00000",
+        }
+    except Exception as exc:
+        reference["ispy2_measured_ftv"] = {"status": "unavailable", "reason": str(exc)}
+    try:
+        drugs = json.loads(CELLULAR_IC50.read_text())["drugs"]
+        reference["cellular_ic50"] = {"drugs": sorted(drugs), "lapatinib_present": "lapatinib" in drugs}
+    except Exception:
+        reference["cellular_ic50"] = {"drugs": [], "lapatinib_present": False}
+    try:
+        with HERG_TABLE.open(newline="", encoding="utf-8") as handle:
+            rows = list(csv.reader(handle, delimiter="\t"))
+        header = rows[0]
+        drug_index = header.index("Drug")
+        label_index = header.index("Y")
+        lapatinib = next((row[label_index] for row in rows[1:]
+                          if any(cell.strip().upper() == "LAPATINIB" for cell in row[:drug_index + 1])), None)
+        reference["herg"] = {"lapatinib_measured_blocker": lapatinib == "1.0",
+                             "label": lapatinib}
+    except Exception:
+        reference["herg"] = {"lapatinib_measured_blocker": None, "label": None}
+    try:
+        toxicity = json.loads(TOXICITY_CALIBRATION.read_text())
+        reference["toxicity_calibration"] = {
+            "n_drugs": toxicity.get("ames", {}).get("metrics", {}).get("n"),
+            "ames_auc": toxicity.get("ames", {}).get("auc"),
+            "dili_auc": toxicity.get("dili", {}).get("auc"),
+            "herg_auc": toxicity.get("herg", {}).get("auc"),
+        }
+    except Exception:
+        reference["toxicity_calibration"] = {"status": "unavailable"}
+    return {
+        "status": "not_calibrated",
+        "reason": ("no measured analog IC50, vaccine immunogenicity, or patient-matched response data; "
+                   "I-SPY2 and toxicity references are different populations/regimens"),
+        "measured_reference": reference,
+        "applied_calibration_factors": [],
+        "note": "Model factors are priors; they are not calibrated to a matching measured endpoint.",
+    }
+
+
+def _simulate(scenario, vaccine_fitness, analog_days, prime_day, boost_day,
+              alpha_factor=1.0, boltz_factor=1.0, cellgemma_factor=1.0):
     V0 = float(scenario["tumor"]["tumor_burden_cm3"])
     g = float(scenario["tumor"]["growth_rate_per_day"])
     safe_occupancy = float(scenario["drug"]["safe_target_occupancy"])
     icd = float(scenario["drug"]["immunogenic_cell_death_score"])
-    drug_kill = 0.10 * safe_occupancy
+    drug_kill = 0.10 * safe_occupancy * boltz_factor * cellgemma_factor
     V, E = V0, 0.0
     out = []
     for step in range(0, 1501):
@@ -203,7 +284,7 @@ def _simulate(scenario, vaccine_fitness, analog_days, prime_day, boost_day):
         immune_kill = 0.04 * E * V / max(V + 2.0, 1e-6)
         growth = g - (drug_kill if analog_active else 0.0)
         V = max(0.0, V + (growth * V - immune_kill) / 10.0)
-        antigen = icd * V / max(V0, 1e-6)
+        antigen = icd * (V / max(V0, 1e-6)) * alpha_factor
         E += (0.12 * antigen * E * (1.0 - E / 10.0) - 0.05 * E
               - 0.01 * E * V / max(V + 2.0, 1e-6)) / 10.0
         E = max(0.0, E)
@@ -228,16 +309,27 @@ def build(scenario_id="VAX-00000"):
     neoantigens = select_neoantigens(alleles)
     construct = design_construct(neoantigens)
     candidate = cellgemma_candidate(scenario["tumor"]["target_gene"])
+    structure = target_structure(scenario["tumor"]["target_gene"])
+    alpha_factor = _alpha_antigen_factor(neoantigens)
+    boltz_factor = _boltz_target_engagement_factor(structure)
+    cellgemma_factor = _cellgemma_factor(candidate)
     # Vaccine fitness summarizes the selected peptide evidence and patient immune context.
-    binding_quality = float(np.mean([max(0.0, 1.0 - row["ic50_nM"] / 500.0) for row in neoantigens])) if neoantigens else 0.0
+    binding_quality = float(np.mean([
+        max(0.0, 1.0 - row["ic50_nM"] / 500.0)
+        * float(np.clip(1.0 + 0.35 * row["alpha_rna_seq_signed_quantile"], 0.5, 1.5))
+        for row in neoantigens])) if neoantigens else 0.0
     immune = scenario["immune"]
     vaccine_fitness = float(np.clip(0.55 * binding_quality + 0.2 * immune["cd8_infiltration"]
                                     + 0.15 * immune["ifng_signature"] + 0.10 * immune["hla_coverage"], 0.2, 0.95))
     arms = {
-        "hybrid": _simulate(scenario, vaccine_fitness, 13.0, 14.0, 28.0),
-        "analog_only": _simulate(scenario, vaccine_fitness, 13.0, None, None),
-        "vaccine_only": _simulate(scenario, vaccine_fitness, None, 14.0, 28.0),
-        "untreated": _simulate(scenario, vaccine_fitness, None, None, None),
+        "hybrid": _simulate(scenario, vaccine_fitness, 13.0, 14.0, 28.0,
+                            alpha_factor, boltz_factor, cellgemma_factor),
+        "analog_only": _simulate(scenario, vaccine_fitness, 13.0, None, None,
+                                 alpha_factor, boltz_factor, cellgemma_factor),
+        "vaccine_only": _simulate(scenario, vaccine_fitness, None, 14.0, 28.0,
+                                  alpha_factor, boltz_factor, cellgemma_factor),
+        "untreated": _simulate(scenario, vaccine_fitness, None, None, None,
+                               alpha_factor, boltz_factor, cellgemma_factor),
     }
     summary = {name: {"day84_cm3": next((x["volume_cm3"] for x in rows if x["day"] == 84), None),
                       "day150_cm3": next((x["volume_cm3"] for x in rows if x["day"] == 150), None),
@@ -250,6 +342,13 @@ def build(scenario_id="VAX-00000"):
                    "day84_observed_hybrid_cm3": summary["hybrid"]["day84_cm3"],
                    "observed_over_expected": summary["hybrid"]["day84_cm3"] / expected,
                    "interpretation": "ratio <1 is greater than multiplicative; descriptive only"}
+    calibration = calibration_audit()
+    calibration["model_comparison"] = {
+        "hybrid_day84_over_baseline": summary["hybrid"]["day84_cm3"] / float(scenario["tumor"]["tumor_burden_cm3"]),
+        "measured_ispy2_median_visit3_over_visit1": calibration["measured_reference"]
+        .get("ispy2_measured_ftv", {}).get("median_visit3_over_visit1"),
+        "note": "not a like-for-like calibration: different regimen, population and endpoint",
+    }
     return {
         "clinical_release": False,
         "status": "research_only",
@@ -263,6 +362,7 @@ def build(scenario_id="VAX-00000"):
                 for row in neoantigens}.values()),
         },
         "toxicity": {
+            "parent_measured_herg_blocker": calibration["measured_reference"].get("herg", {}).get("lapatinib_measured_blocker"),
             "analog_toxicity_mechanism": scenario["drug"]["toxicity_mechanism"],
             "analog_herg_margin": scenario["drug"]["herg_margin"],
             "analog_hepatic_liability": scenario["drug"]["hepatic_liability"],
@@ -290,10 +390,18 @@ def build(scenario_id="VAX-00000"):
             "used_for": "regulatory prioritisation, not peptide immunogenicity",
         },
         "boltz": {
-            "target": target_structure(scenario["tumor"]["target_gene"]),
-            "used_for": "canonical-structure confidence at mutation residues; not mutant folding or HLA binding",
+            "target": structure,
+            "target_engagement_factor": boltz_factor,
+            "used_for": "target pLDDT modulates analog target engagement; canonical structure, not mutant folding",
         },
         "cellgemma": candidate,
+        "factors": {
+            "alpha_antigen_abundance": alpha_factor,
+            "boltz_target_engagement": boltz_factor,
+            "cellgemma_analog_response": cellgemma_factor,
+            "applied_to_simulation": True,
+        },
+        "calibration": calibration,
         "simulation": {
             "arms": arms,
             "summary": summary,
