@@ -284,7 +284,8 @@ def _simulate(scenario, vaccine_fitness, analog_days, prime_day, boost_day,
               alpha_factor=1.0, boltz_factor=1.0, cellgemma_factor=1.0,
               manufacturing_delay=0.0, lnp_biodistribution=0.7, cd4_help=0.6,
               checkpoint_blockade=False, pre_existing_resistant_fraction=0.02,
-              antigen_loss_rate=0.0010, hla_loss_rate=0.0005):
+              antigen_loss_rate=0.0010, hla_loss_rate=0.0005,
+              exhaustion_enabled=True, t_cell_killing=0.04):
     """Reduced-order tumour/T-cell model with acquired and pre-existing escape.
 
     V_sensitive can be killed by drug and vaccine-induced T cells.
@@ -307,27 +308,32 @@ def _simulate(scenario, vaccine_fitness, analog_days, prime_day, boost_day,
     V_s = V0 * (1.0 - pre_existing_resistant_fraction)
     V_r = V0 * pre_existing_resistant_fraction
     E = 0.0
+    prime_done = False
+    boost_done = False
     out = []
     for step in range(0, 1501):
         day = step / 10.0
         analog_active = bool(analog_days and 0.0 <= day <= analog_days)
         # acquired antigen/HLA loss; the rate is applied to the sensitive pool
         escape = (antigen_loss_rate + hla_loss_rate) * V_s
-        immune_kill = (0.04 * E * V_s / max(V_s + 2.0, 1e-6)
+        immune_kill = (t_cell_killing * E * V_s / max(V_s + 2.0, 1e-6)
                        * suppression * checkpoint_kill)
         growth = g - (drug_kill if analog_active else 0.0)
         V_s = max(0.0, V_s + (growth * V_s - immune_kill - escape) / 10.0)
         V_r = max(0.0, V_r + (growth * V_r + escape) / 10.0)
         total = V_s + V_r
         antigen = icd * (V_s / max(V0, 1e-6)) * alpha_factor * lnp_biodistribution
-        exhaustion = (0.02 if checkpoint_blockade else 0.04) + 0.01 * antigen
+        exhaustion = (((0.02 if checkpoint_blockade else 0.04) + 0.01 * antigen)
+                      if exhaustion_enabled else 0.0)
         E += (0.12 * antigen * E * (1.0 - E / 10.0) * suppression * cd4_factor
               - exhaustion * E - 0.01 * E * total / max(total + 2.0, 1e-6)) / 10.0
         E = max(0.0, E)
-        if prime_day is not None and abs(day - prime_day) < 1e-9:
+        if prime_day is not None and not prime_done and day >= prime_day:
             E += 2.0 * vaccine_fitness * lnp_biodistribution * cd4_factor
-        if boost_day is not None and abs(day - boost_day) < 1e-9:
+            prime_done = True
+        if boost_day is not None and not boost_done and day >= boost_day:
             E += 1.0 * vaccine_fitness * lnp_biodistribution * cd4_factor
+            boost_done = True
         if abs(day - round(day)) < 1e-9 and round(day) in (0, 7, 14, 21, 28, 42, 60, 84, 120, 150):
             out.append({"day": int(round(day)), "volume_cm3": max(0.0, total),
                         "sensitive_cm3": max(0.0, V_s), "resistant_cm3": max(0.0, V_r),

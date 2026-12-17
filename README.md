@@ -80,6 +80,27 @@ The research pipeline now includes a hybrid vaccine branch:
   held-out test metrics; the hybrid vaccine model itself is blocked.
 - All outputs remain `clinical_release: false`; no clinical recommendation is
   issued.
+- The full analysis suite (`experiments/vaccine-analysis-suite/`) now includes:
+  - cohort-level simulation of all 1,000 scenarios;
+  - 1,000-sample Monte Carlo uncertainty intervals;
+  - a 1,050-point threshold grid over occupancy, ICD, vaccine fitness and delay;
+  - ablation of escape, exhaustion, checkpoint, LNP, CD4 help and manufacturing delay;
+  - manufacturing-delay and antigen/HLA-loss sweeps;
+  - shuffled-neoantigen, zero-T-cell-killing and zero-vaccine-fitness negative controls;
+  - subgroup analysis by scenario class;
+  - additive and multiplicative interaction analysis.
+- Key cohort result: hybrid beat both monotherapies in 800/1,000 scenarios
+  (600/600 hybrid, 200/200 vaccine-only, 0/150 analog-only, 0/50 no-viable).
+- Monte Carlo median day-84 volumes: hybrid 21.37 cm3, analog-only 23.03 cm3,
+  vaccine-only 34.59 cm3. The model is an assumption simulation, not a response
+  prediction.
+- Threshold grid: hybrid beat both monotherapies in 57.1% of 1,050 grid points;
+  no advantage was found at 70-84 days of manufacturing delay or zero vaccine
+  fitness. Occupancy and ICD were flat under the current model assumptions.
+- Negative controls: zero T-cell killing and zero vaccine fitness both returned
+  21.62 cm3 versus 19.09 cm3 for the baseline hybrid arm.
+- Interaction: multiplicative observed/expected ratio 1.028; additive
+  difference +2.59 cm3. The model does not demonstrate synergy.
 
 Commands (from the workspace root):
 
@@ -90,6 +111,7 @@ $env:MHCFLURRY_DATA_DIR = "$PWD\.mhcflurry-data"
 .\.venv\Scripts\python.exe -B scripts\run_vaccine_design.py
 .\.venv\Scripts\python.exe -B scripts\run_vaccine_sensitivity.py
 .\.venv\Scripts\python.exe -B scripts\run_vaccine_external_validation.py
+.\.venv\Scripts\python.exe -B scripts\run_vaccine_analysis_suite.py
 ```
 
 ## Quick start
