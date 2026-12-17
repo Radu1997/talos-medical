@@ -102,6 +102,20 @@ The research pipeline now includes a hybrid vaccine branch:
 - Interaction: multiplicative observed/expected ratio 1.028; additive
   difference +2.59 cm3. The model does not demonstrate synergy.
 
+### Cohort PK feasibility and paper chapter 2 — 17 December 2026
+
+- ERBB2 cohort PK feasibility: 200 scenarios; 160/200 above 0.3 simple
+  occupancy; 0/200 above 0.3 under the optional TMDD model. Only ERBB2 is
+  PK-supported; 800 non-ERBB2 scenarios are marked unsupported.
+- Lapatinib PK calibration check: model Cmax 2.591 -> 2.43 mg/L; half-life
+  23.98 h; Cmax was used for calibration, so this is not independent external
+  validation.
+- MHC-II/CD4 interface added: patient HLA-II typing and a validated MHC-II
+  predictor are unavailable, so the patient-specific CD4 component is explicitly
+  blocked; PADRE remains a synthetic helper.
+- Paper chapter 2, “Open problems and how we address them,” written at
+  `exports/deepseek/harness/PAPER-CHAPTER-2-OPEN-PROBLEMS-2026-12-17.md`.
+
 ### Preclinical computational steps 1–4 — 17 December 2026
 
 These are in-silico versions; no wet-lab assay was run.

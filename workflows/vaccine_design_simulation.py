@@ -442,6 +442,12 @@ def build(scenario_id="VAX-00000"):
             "vaccine_toxicity": "not_measured",
             "combined_toxicity": "not_measured",
         },
+        "mhc_ii": {
+            "status": "unavailable",
+            "patient_hla_ii": [],
+            "reason": "no patient HLA-II typing or validated MHC-II predictor",
+            "helper": construct.get("mhc_ii_helper"),
+        },
         "vaccine": {
             "design": construct,
             "neoantigens": neoantigens,
