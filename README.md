@@ -102,6 +102,25 @@ The research pipeline now includes a hybrid vaccine branch:
 - Interaction: multiplicative observed/expected ratio 1.028; additive
   difference +2.59 cm3. The model does not demonstrate synergy.
 
+### Preclinical computational steps 1–4 — 17 December 2026
+
+These are in-silico versions; no wet-lab assay was run.
+
+- **Step 1 — TMDD sensitivity:** simple safe-dose occupancy 0.411; TMDD median
+  0.043 (p5 0.006, p95 0.138); 0% of 256 parameter sets above 0.3. TMDD
+  remains the dominant uncertainty.
+- **Step 2 — target engagement simulation:** analog peak occupancy 0.411 versus
+  lapatinib 0.130; pathway-suppression proxy 0.451. No CETSA/NanoBRET or
+  pERBB2/pERK assay.
+- **Step 3 — exposure-linked ICD simulation:** peak ICD score 0.440 versus an
+  assumed threshold 0.5; required occupancy 0.577. Safe dose would fail the
+  assumed ICD threshold.
+- **Step 4 — LNP/mRNA sensitivity:** peak antigen median 0.493 (p5 0.183,
+  p95 1.742); calibration blocked by absence of measured LNP biodistribution.
+  Translation, lymph clearance, antigen degradation and depot-to-lymph are
+  the strongest sensitivities.
+- Artifact: `experiments/preclinical-steps/summary.json`.
+
 ### PK/PD phases 0–2 — 17 December 2026
 
 - **Phase 0:** added lapatinib and the `343944a27f28e035` analog to the PK

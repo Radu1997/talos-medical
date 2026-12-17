@@ -106,13 +106,15 @@ def tmdd_occupancy(profile_M, times_h, kd_M, kon=1.0e6, kint=0.05, kdeg=0.01, R0
     return out
 
 
-def lnp_profile(prime_day, boost_day, anti_peg=0.5, horizon=150.0, dt=0.25):
+def lnp_profile(prime_day, boost_day, anti_peg=0.5, horizon=150.0, dt=0.25, parameters=None):
     """Normalized LNP depot/lymph-node/plasma/liver/spleen antigen profile."""
     params = {
         "depot_to_lymph": 0.8, "depot_to_plasma": 0.2, "lymph_clear": 0.3,
         "plasma_clear": 2.0, "liver": 1.0, "spleen": 0.5,
         "translate": 0.7, "antigen_degradation": 0.15,
     }
+    if parameters:
+        params.update({key: float(value) for key, value in parameters.items()})
     depot = lymph = plasma = liver = spleen = antigen = 0.0
     times = []
     values = []
@@ -140,6 +142,7 @@ def lnp_profile(prime_day, boost_day, anti_peg=0.5, horizon=150.0, dt=0.25):
     peak = max(values) if max(values) > 0 else 1.0
     return {"times_days": times, "antigen": values,
             "normalized_by_day": {int(round(day)): value / peak for day, value in zip(times, values)},
-            "peak_antigen": peak, "anti_peg": anti_peg,
+            "peak_antigen": peak, "antigen_auc": float(sum(values) * dt),
+            "anti_peg": anti_peg, "parameters": params,
             "prime_day": prime_day, "boost_day": boost_day,
             "note": "declared reduced-order LNP/mRNA model; not measured biodistribution"}
