@@ -102,6 +102,27 @@ The research pipeline now includes a hybrid vaccine branch:
 - Interaction: multiplicative observed/expected ratio 1.028; additive
   difference +2.59 cm3. The model does not demonstrate synergy.
 
+### Virtual wet-lab — 18 December 2026
+
+A computational wet-lab suite now simulates an 8-point, 3-replicate SK-BR-3
+dose-response experiment with viability, target occupancy, TMDD, ICD, T-cell
+and LNP readouts. It is explicitly marked `wet_lab_executed: false` and
+`measured: false`.
+
+- Analog IC50: 3.95 nM; lapatinib IC50: 0.14 uM.
+- Safe-dose occupancy: 0.411; TMDD median: 0.043.
+- ICD peak: 0.440 against an assumed 0.5 threshold.
+- Simulated ELISpot: 49.5 spots/1e5; simulated IFN-gamma: 248 pg/mL.
+- LNP calibration remains blocked.
+- Outputs: `experiments/virtual-wet-lab/VAX-00000/summary.json`,
+  `dose_response.csv` and `plate_map.csv`.
+
+Run it with:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m onkorag.workflows.virtual_wet_lab
+```
+
 ### Cohort PK feasibility and paper chapter 2 — 17 December 2026
 
 - ERBB2 cohort PK feasibility: 200 scenarios; 160/200 above 0.3 simple
