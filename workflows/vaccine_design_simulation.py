@@ -285,7 +285,8 @@ def _simulate(scenario, vaccine_fitness, analog_days, prime_day, boost_day,
               manufacturing_delay=0.0, lnp_biodistribution=0.7, cd4_help=0.6,
               checkpoint_blockade=False, pre_existing_resistant_fraction=0.02,
               antigen_loss_rate=0.0010, hla_loss_rate=0.0005,
-              exhaustion_enabled=True, t_cell_killing=0.04):
+              exhaustion_enabled=True, t_cell_killing=0.04,
+              occupancy_by_day=None, vaccine_antigen_by_day=None):
     """Reduced-order tumour/T-cell model with acquired and pre-existing escape.
 
     V_sensitive can be killed by drug and vaccine-induced T cells.
@@ -296,7 +297,7 @@ def _simulate(scenario, vaccine_fitness, analog_days, prime_day, boost_day,
     g = float(scenario["tumor"]["growth_rate_per_day"])
     safe_occupancy = float(scenario["drug"]["safe_target_occupancy"])
     icd = float(scenario["drug"]["immunogenic_cell_death_score"])
-    drug_kill = 0.10 * safe_occupancy * boltz_factor * cellgemma_factor
+    drug_kill_base = 0.10 * boltz_factor * cellgemma_factor
     immune = scenario["immune"]
     treg = float(immune.get("treg_fraction") or 0.0)
     mdsc = float(immune.get("mdsc_fraction") or 0.0)
@@ -314,6 +315,8 @@ def _simulate(scenario, vaccine_fitness, analog_days, prime_day, boost_day,
     for step in range(0, 1501):
         day = step / 10.0
         analog_active = bool(analog_days and 0.0 <= day <= analog_days)
+        occupancy_now = safe_occupancy if occupancy_by_day is None else float(occupancy_by_day(day))
+        drug_kill = drug_kill_base * occupancy_now
         # acquired antigen/HLA loss; the rate is applied to the sensitive pool
         escape = (antigen_loss_rate + hla_loss_rate) * V_s
         immune_kill = (t_cell_killing * E * V_s / max(V_s + 2.0, 1e-6)
@@ -322,7 +325,11 @@ def _simulate(scenario, vaccine_fitness, analog_days, prime_day, boost_day,
         V_s = max(0.0, V_s + (growth * V_s - immune_kill - escape) / 10.0)
         V_r = max(0.0, V_r + (growth * V_r + escape) / 10.0)
         total = V_s + V_r
-        antigen = icd * (V_s / max(V0, 1e-6)) * alpha_factor * lnp_biodistribution
+        tumor_antigen = icd * (V_s / max(V0, 1e-6)) * alpha_factor * lnp_biodistribution
+        vaccine_antigen = 0.0
+        if vaccine_antigen_by_day is not None:
+            vaccine_antigen = float(vaccine_antigen_by_day(day)) * vaccine_fitness
+        antigen = tumor_antigen + vaccine_antigen
         exhaustion = (((0.02 if checkpoint_blockade else 0.04) + 0.01 * antigen)
                       if exhaustion_enabled else 0.0)
         E += (0.12 * antigen * E * (1.0 - E / 10.0) * suppression * cd4_factor

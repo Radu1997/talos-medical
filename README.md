@@ -102,6 +102,40 @@ The research pipeline now includes a hybrid vaccine branch:
 - Interaction: multiplicative observed/expected ratio 1.028; additive
   difference +2.59 cm3. The model does not demonstrate synergy.
 
+### PK/PD phases 0–2 — 17 December 2026
+
+- **Phase 0:** added lapatinib and the `343944a27f28e035` analog to the PK
+  schema. Lapatinib reference Cmax is 2.43 mg/L; the analog is a parent-proxy
+  with no measured PK. Only the modified-candidate condition is allowed to
+  drive a hybrid case.
+- **Phase 1:** two-compartment plasma model, free-tumor concentration and
+  time-varying target occupancy; optional TMDD ODE; active-metabolite effective
+  IC50; occupancy-linked drug kill.
+- **Phase 2:** LNP/mRNA compartments (injection site, lymph node, plasma,
+  liver, spleen), antigen translation/degradation, and prime/boost anti-PEG
+  attenuation.
+- Experiment (`experiments/hybrid-pk-experiment/`):
+  - standard lapatinib 1,250 mg: peak simple occupancy 0.13 → insufficient;
+  - analog 1,250 mg: occupancy 0.84 → too toxic at full dose;
+  - analog safe dose 165.4 mg: occupancy 0.41 → hybrid-feasible simple PK;
+  - analog 50 mg: occupancy 0.17 → insufficient exposure;
+  - optional TMDD lowers occupancy substantially (safe-dose peak 0.046),
+    flagging TMDD as a major uncertainty;
+  - PK-derived occupancy changed the day-84 hybrid result from 19.09 cm3
+    (static scenario) to 20.43 cm3; adding the LNP profile changed it only
+    slightly (20.43 cm3).
+- Calibrated exposure with the new lapatinib entry remains insufficient:
+  ratio 0.149 versus IC50.
+- End-to-end condition mapping is in
+  `experiments/hybrid-pk-experiment/summary.json` and
+  `tests/test_pk_hybrid_experiment.py`.
+
+Run the PK experiment:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m onkorag.workflows.pk_hybrid_experiment
+```
+
 Commands (from the workspace root):
 
 ```powershell
